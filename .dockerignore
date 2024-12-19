@@ -21,7 +21,7 @@
 **/docker-compose.yml
 **/Dockerfile
 **/Thumbs.db
-../../../Downloads/symfony-docker-main/symfony-docker-main/.github/
+.github/
 docs/
 public/bundles/
 tests/
