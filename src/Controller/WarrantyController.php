@@ -12,19 +12,20 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\CurrentUser;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 #[Route('/warranty')]
 final class WarrantyController extends AbstractController
 {
-    public function __construct(private WarrantyService $warrantyService)
+    public function __construct(private readonly WarrantyService $warrantyService)
     {
     }
 
     #[Route(name: 'app_warranty_index', methods: ['GET'])]
-    public function index(WarrantyRepository $warrantyRepository): Response
+    public function index(WarrantyRepository $warrantyRepository, #[CurrentUser] $user): Response
     {
         return $this->render('warranty/index.html.twig', [
-            'warranties' => $warrantyRepository->findAll(),
+            'warranties' => $warrantyRepository->findBy(["user" => $user]),
         ]);
     }
 
@@ -58,6 +59,7 @@ final class WarrantyController extends AbstractController
         ]);
     }
 
+    #[IsGranted('WARRANTY_VIEW', 'warranty')]
     #[Route('/{id}', name: 'app_warranty_show', methods: ['GET'])]
     public function show(Warranty $warranty): Response
     {
@@ -66,6 +68,7 @@ final class WarrantyController extends AbstractController
         ]);
     }
 
+    #[IsGranted('WARRANTY_EDIT', 'warranty')]
     #[Route('/{id}/edit', name: 'app_warranty_edit', methods: ['GET', 'POST'])]
     public function edit(Request $request, Warranty $warranty, EntityManagerInterface $entityManager): Response
     {
@@ -91,6 +94,7 @@ final class WarrantyController extends AbstractController
         ]);
     }
 
+    #[IsGranted('WARRANTY_EDIT', 'warranty')]
     #[Route('/{id}', name: 'app_warranty_delete', methods: ['POST'])]
     public function delete(Request $request, Warranty $warranty, EntityManagerInterface $entityManager): Response
     {

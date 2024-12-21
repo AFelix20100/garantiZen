@@ -10,6 +10,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 #[Route('/document')]
 final class DocumentController extends AbstractController
@@ -42,6 +43,7 @@ final class DocumentController extends AbstractController
         ]);
     }
 
+    #[IsGranted('DOCUMENT_VIEW', 'document')]
     #[Route('/{id}', name: 'app_document_show', methods: ['GET'])]
     public function show(Document $document): Response
     {
@@ -49,7 +51,7 @@ final class DocumentController extends AbstractController
             'document' => $document,
         ]);
     }
-
+    #[IsGranted('DOCUMENT_EDIT', 'document')]
     #[Route('/{id}/edit', name: 'app_document_edit', methods: ['GET', 'POST'])]
     public function edit(Request $request, Document $document, EntityManagerInterface $entityManager): Response
     {
@@ -68,6 +70,7 @@ final class DocumentController extends AbstractController
         ]);
     }
 
+    #[IsGranted('DOCUMENT_EDIT', 'document')]
     #[Route('/{id}', name: 'app_document_delete', methods: ['POST'])]
     public function delete(Request $request, Document $document, EntityManagerInterface $entityManager): Response
     {
