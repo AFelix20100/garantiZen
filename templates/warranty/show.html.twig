@@ -1,0 +1,59 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Warranty{% endblock %}
+
+{% block body %}
+    <h1>Warranty</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ warranty.id }}</td>
+            </tr>
+            <tr>
+                <th>Title</th>
+                <td>{{ warranty.title }}</td>
+            </tr>
+            <tr>
+                <th>Category</th>
+                <td>{{ warranty.category.name ?? "Pas de catégorie liée" }}</td>
+            </tr>
+            <tr>
+                <th>StartDate</th>
+                <td>{{ warranty.startDate ? warranty.startDate|date('d-m-Y') : '' }}</td>
+            </tr>
+            <tr>
+                <th>EndDate</th>
+                <td>{{ warranty.endDate ? warranty.endDate|date('d-m-Y') : '' }}</td>
+            </tr>
+            <tr>
+                <th>CreatedAt</th>
+                <td>{{ warranty.createdAt ? warranty.createdAt|date('d-m-Y H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>UpdatedAt</th>
+                <td>{{ warranty.updatedAt ? warranty.updatedAt|date('d-m-Y H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>Temps de la garantie</th>
+                <td>
+                    {{ warranty.duration }}
+                    {% if warranty.durationUnit == 'Y' %}
+                        an(s)
+                    {% elseif warranty.durationUnit == 'M' %}
+                        mois
+                    {% else %}
+                        unité non définie
+                    {% endif %}
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_warranty_index') }}">back to list</a>
+
+    <a href="{{ path('app_warranty_edit', {'id': warranty.id}) }}">edit</a>
+
+    {{ include('warranty/_delete_form.html.twig') }}
+{% endblock %}

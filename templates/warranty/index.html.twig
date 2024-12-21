@@ -1,0 +1,56 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Warranty index{% endblock %}
+
+{% block body %}
+    <h1>Warranty index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Title</th>
+                <th>Category</th>
+                <th>StartDate</th>
+                <th>EndDate</th>
+                <th>CreatedAt</th>
+                <th>UpdatedAt</th>
+                <th>Temps de la garantie</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for warranty in warranties %}
+            <tr>
+                <td>{{ warranty.id }}</td>
+                <td>{{ warranty.title }}</td>
+                <td>{{ warranty.category.name ?? "Pas de catégorie liée" }}</td>
+                <td>{{ warranty.startDate ? warranty.startDate|date('d-m-Y') : '' }}</td>
+                <td>{{ warranty.endDate ? warranty.endDate|date('d-m-Y') : '' }}</td>
+                <td>{{ warranty.createdAt ? warranty.createdAt|date('d-m-Y H:i:s') : '' }}</td>
+                <td>{{ warranty.updatedAt ? warranty.updatedAt|date('d-m-Y H:i:s') : '' }}</td>
+                <td>
+                    {{ warranty.duration }}
+                    {% if warranty.durationUnit == 'Y' %}
+                        an(s)
+                    {% elseif warranty.durationUnit == 'M' %}
+                        mois
+                    {% else %}
+                        unité non définie
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="{{ path('app_warranty_show', {'id': warranty.id}) }}">show</a>
+                    <a href="{{ path('app_warranty_edit', {'id': warranty.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="7">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_warranty_new') }}">Create new</a>
+{% endblock %}
