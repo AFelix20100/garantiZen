@@ -3,9 +3,12 @@
 namespace App\Entity;
 
 use App\Repository\CategoryRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: CategoryRepository::class)]
+#[ORM\HasLifecycleCallbacks]
 class Category
 {
     #[ORM\Id]
@@ -16,7 +19,7 @@ class Category
     #[ORM\Column(length: 255)]
     private ?string $name = null;
 
-    #[ORM\Column(length: 6)]
+    #[ORM\Column(length: 7)]
     private ?string $color = null;
 
     #[ORM\Column]
@@ -28,6 +31,17 @@ class Category
     #[ORM\ManyToOne(inversedBy: 'categories')]
     #[ORM\JoinColumn(nullable: false)]
     private ?User $user = null;
+
+    /**
+     * @var Collection<int, Warranty>
+     */
+    #[ORM\OneToMany(targetEntity: Warranty::class, mappedBy: 'category')]
+    private Collection $warranties;
+
+    public function __construct()
+    {
+        $this->warranties = new ArrayCollection();
+    }
 
     public function getId(): ?int
     {
@@ -63,11 +77,11 @@ class Category
         return $this->createdAt;
     }
 
-    public function setCreatedAt(\DateTimeImmutable $createdAt): static
+    #[ORM\PrePersist]
+    public function setCreatedAtValue(): void
     {
-        $this->createdAt = $createdAt;
-
-        return $this;
+        $this->createdAt = new \DateTimeImmutable();
+        $this->updatedAt = new \DateTimeImmutable();
     }
 
     public function getUpdatedAt(): ?\DateTimeImmutable
@@ -75,11 +89,10 @@ class Category
         return $this->updatedAt;
     }
 
-    public function setUpdatedAt(\DateTimeImmutable $updatedAt): static
+    #[ORM\PreUpdate]
+    public function setUpdatedAtValue(): void
     {
-        $this->updatedAt = $updatedAt;
-
-        return $this;
+        $this->updatedAt = new \DateTimeImmutable();
     }
 
     public function getUser(): ?User
@@ -90,6 +103,36 @@ class Category
     public function setUser(?User $user): static
     {
         $this->user = $user;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Warranty>
+     */
+    public function getWarranties(): Collection
+    {
+        return $this->warranties;
+    }
+
+    public function addWarranty(Warranty $warranty): static
+    {
+        if (!$this->warranties->contains($warranty)) {
+            $this->warranties->add($warranty);
+            $warranty->setCategory($this);
+        }
+
+        return $this;
+    }
+
+    public function removeWarranty(Warranty $warranty): static
+    {
+        if ($this->warranties->removeElement($warranty)) {
+            // set the owning side to null (unless already changed)
+            if ($warranty->getCategory() === $this) {
+                $warranty->setCategory(null);
+            }
+        }
 
         return $this;
     }
