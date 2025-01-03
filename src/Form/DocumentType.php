@@ -15,12 +15,9 @@ class DocumentType extends AbstractType
     {
         $builder
             ->add('fileName')
-            ->add('uploadedAt', null, [
-                'widget' => 'single_text',
-            ])
             ->add('warranty', EntityType::class, [
                 'class' => Warranty::class,
-'choice_label' => 'id',
+'choice_label' => 'title',
             ])
         ;
     }

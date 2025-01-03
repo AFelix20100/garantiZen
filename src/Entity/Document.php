@@ -45,7 +45,6 @@ class Document
     {
         return $this->uploadedAt;
     }
-
     #[ORM\PrePersist]
     public function setUploadedAt(): void
     {
