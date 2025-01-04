@@ -10,6 +10,7 @@
             <tr>
                 <th>Id</th>
                 <th>FileName</th>
+                <th>Warranty title</th>
                 <th>UploadedAt</th>
                 <th>actions</th>
             </tr>
@@ -19,6 +20,7 @@
             <tr>
                 <td>{{ document.id }}</td>
                 <td>{{ document.fileName }}</td>
+                <td>{{ document.warranty.title }}</td>
                 <td>{{ document.uploadedAt ? document.uploadedAt|date('Y-m-d H:i:s') : '' }}</td>
                 <td>
                     <a href="{{ path('app_document_show', {'id': document.id}) }}">show</a>
