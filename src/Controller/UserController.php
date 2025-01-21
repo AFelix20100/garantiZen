@@ -4,17 +4,39 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Form\ProfileType;
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
+#[IsGranted("ROLE_USER")]
 #[Route('/user')]
 class UserController extends AbstractController
 {
-    #[Route('/profile', name: 'user_profile', methods: ['GET'])]
-    public function index(): Response
+    public function __construct(private readonly EntityManagerInterface $entityManager) {}
+
+    #[Route('/profile', name: 'user_profile', methods: ['GET', 'POST'])]
+    public function index(Request $request): Response
     {
-        return $this->render('user/profile.html.twig');
+        $user = $this->getUser();
+
+        $form = $this->createForm(ProfileType::class, $user);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $this->entityManager->persist($user);
+            $this->entityManager->flush();
+
+            $this->addFlash('success', 'Vos informations ont été mises à jour.');
+            return $this->redirectToRoute('user_profile');
+        }
+        return $this->render('user/profile.html.twig',
+        [
+            'form' => $form->createView(),
+        ]);
     }
 
     #[Route('/edit', name: 'user_edit', methods: ['GET', 'POST'])]
