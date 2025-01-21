@@ -1,7 +1,12 @@
-{% extends 'base.html.twig' %}
+{% extends 'user/user_base.html.twig' %}
 
-{% block title %}Mon compte - GarantiZen{% endblock %}
+{% block title %}Modifier le Profil{% endblock %}
 
-{% block body %}
-    Mon profile
+{% block user_content %}
+    <h2>Modifier votre profil</h2>
+
+    {{ form_start(form) }}
+    {{ form_widget(form) }}
+        <button type="submit" class="btn btn-primary">Enregistrer</button>
+    {{ form_end(form) }}
 {% endblock %}

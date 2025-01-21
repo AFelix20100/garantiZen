@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <div class="container">
+        <div class="row">
+            <div class="col-3">
+                <div class="list-group">
+                    <a href="{{ path('user_profile') }}" class="list-group-item {{ app.current_route == 'user_profile' ? 'active' : '' }}">Mon Profil</a>
+                    <a href="{{ path('user_notifications') }}" class="list-group-item {{ app.current_route == 'user_notifications' ? 'active' : '' }}">Mes Notifications</a>
+                    <a href="{{ path('app_document_index') }}" class="list-group-item {{ app.request.attributes.get('_route') == '' ? 'active' : '' }}">Mes Documents</a>
+                </div>
+            </div>
+            <div class="col-9">
+                {% block user_content %}{% endblock %}
+            </div>
+        </div>
+    </div>
+{% endblock %}
