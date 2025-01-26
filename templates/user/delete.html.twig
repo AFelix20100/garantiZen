@@ -1,7 +1,16 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Mon compte - GarantiZen{% endblock %}
+{% block title %}Supprimer mon compte{% endblock %}
 
 {% block body %}
-    Supprimer mon compte
+    <h1>Supprimer mon compte</h1>
+
+    <p>Êtes-vous sûr de vouloir supprimer votre compte ? Cette action est irréversible.</p>
+
+    {{ form_start(form) }}
+    {{ form_row(form._token) }} {# Afficher le token CSRF #}
+    {{ form_row(form.delete) }} {# Afficher le bouton de suppression #}
+    {{ form_end(form) }}
+
+    <a href="{{ path('user_profile') }}" class="btn btn-secondary">Annuler</a>
 {% endblock %}
