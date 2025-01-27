@@ -17,9 +17,27 @@ class ProfileType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('email', EmailType::class)
-            ->add('firstname', TextType::class)
-            ->add('lastname', TextType::class);
+            ->add('email', EmailType::class,
+            [
+                'attr' =>
+                [
+                    "class" => "form-control"
+                ]
+            ])
+            ->add('firstname', TextType::class,
+                [
+                    'attr' =>
+                        [
+                            "class" => "form-control"
+                        ]
+                ])
+            ->add('lastname', TextType::class,
+                [
+                    'attr' =>
+                        [
+                            "class" => "form-control"
+                        ]
+                ]);
 
     }
 

@@ -12,15 +12,14 @@ class DeleteAccountType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
-        // Ajouter un champ caché pour le token CSRF
         $builder
-            ->add('_token', HiddenType::class, [
-                'mapped' => false,
-                'data' => $options['csrf_token'],
-            ])
-            ->add('delete', SubmitType::class, [
-                'label' => 'Supprimer mon compte',
+            ->add('confirm', SubmitType::class, [
+                'label' => 'Oui, je confirme',
                 'attr' => ['class' => 'btn btn-danger'],
+            ])
+            ->add('cancel', SubmitType::class, [
+                'label' => 'Annuler',
+                'attr' => ['class' => 'btn btn-secondary'],
             ]);
     }
 

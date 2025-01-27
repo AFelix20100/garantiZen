@@ -9,6 +9,7 @@ use App\Form\DeleteAccountType;
 use App\Form\ProfileType;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
@@ -84,45 +85,39 @@ class UserController extends AbstractController
     }
 
     #[Route('/delete-account', name: 'user_delete', methods: ['GET', 'POST'])]
-    public function delete(Request $request): Response
+    public function delete(#[CurrentUser] $user, Request $request, Security $security): Response
     {
-        // Créer le formulaire
-        $form = $this->createForm(DeleteAccountType::class, null, [
-            'csrf_token' => $this->container->get('security.csrf.token_manager')->getToken('delete_account'),
-        ]);
+        // Créer le formulaire de confirmation de suppression
+        $form = $this->createForm(DeleteAccountType::class);
 
         // Gérer la soumission du formulaire
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-        dd($request->request);
-            // Vérification du token CSRF
-            if (!$this->isCsrfTokenValid('delete_account', $request->request->get('_token'))) {
-                return $this->redirectToRoute('app_home'); // Redirige si le token est invalide
+            if ($form->get('confirm')->isClicked()) {
+                // Supprimer l'utilisateur de la base de données
+//                $this->entityManager->remove($user);
+                $this->entityManager->flush();
+
+                // Déconnexion de l'utilisateur
+                $this->container->get('security.token_storage')->setToken(null);
+                $request->getSession()->invalidate();
+
+                // Ajouter un message flash pour informer l'utilisateur
+                $this->addFlash('success', 'Votre compte a été supprimé avec succès.');
+
+                // Rediriger vers la page d'accueil après la suppression
+                return $this->redirectToRoute('app_home');
+            } else {
+                // Si l'utilisateur a cliqué sur "Annuler", rediriger vers la page de profil
+                return $this->redirectToRoute('user_profile');
             }
-
-            // Supprimer l'utilisateur de la base de données
-            $entityManager->remove($user);
-            $entityManager->flush();
-
-            // Invalider la session après suppression
-            $this->container->get('security.token_storage')->setToken(null);
-            $request->getSession()->invalidate();
-
-            // Ajouter un message flash et rediriger vers la page d'accueil
-            $this->addFlash('success', 'Votre compte a été supprimé avec succès.');
-            return $this->redirectToRoute('app_home');
         }
 
+        // Afficher le formulaire de confirmation de suppression
         return $this->render('user/delete.html.twig', [
             'form' => $form->createView(),
         ]);
-    }
-
-    #[Route('change-email', name: 'user_change_email', methods: ['GET', 'POST'])]
-    public function changeEmail(): Response
-    {
-        return $this->render('user/change_email.html.twig');
     }
 
     #[Route('notifications', name: 'user_notifications', methods: ['GET', 'POST'])]
