@@ -4,6 +4,7 @@ namespace App\Service;
 
 use DateInterval;
 use DateTimeImmutable;
+use DateTimeZone;
 use InvalidArgumentException;
 
 class WarrantyService
@@ -29,13 +30,25 @@ class WarrantyService
         return $startDate->add(new DateInterval($intervalSpec));
     }
 
-    public function calculateDuration(DateTimeImmutable $startDate, DateTimeImmutable $endDate): ?array
+
+    /**
+     * Fonction permettant de calculer le temps restant avant la fin de la garantie.
+     *
+     * @param DateTimeImmutable $endDate
+     * @param string $timezone
+     * @return array|null
+     * @throws \DateMalformedStringException
+     */
+    public function calculateRemainingTime(DateTimeImmutable $endDate, string $timezone = "UTC"): ?array
     {
-        if ($endDate < $startDate) {
-            throw new InvalidArgumentException('La date de fin doit être postérieure à la date de début.');
+        $currentDate = new DateTimeImmutable('today', new DateTimeZone($timezone));
+
+        if ($endDate < $currentDate) {
+            // Si la garantie est expirée
+            return null;
         }
 
-        $interval = $startDate->diff($endDate);
+        $interval = $currentDate->diff($endDate);
 
         return [
             'years' => $interval->y,
@@ -44,4 +57,5 @@ class WarrantyService
             'formatted' => sprintf('%d année(s), %d mois, %d jour(s)', $interval->y, $interval->m, $interval->d)
         ];
     }
+
 }

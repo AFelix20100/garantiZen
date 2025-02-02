@@ -63,7 +63,7 @@ final class WarrantyController extends AbstractController
     #[Route('/{id}', name: 'app_warranty_show', methods: ['GET'])]
     public function show(Warranty $warranty): Response
     {
-        $remainingTime = $this->warrantyService->calculateDuration($warranty->getStartDate(), $warranty->getEndDate());
+        $remainingTime = $this->warrantyService->calculateRemainingTime($warranty->getEndDate());
 
         return $this->render('warranty/show.html.twig', [
             'warranty' => $warranty,
