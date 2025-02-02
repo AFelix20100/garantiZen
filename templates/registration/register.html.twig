@@ -8,12 +8,37 @@
     {{ form_errors(registrationForm) }}
 
     {{ form_start(registrationForm) }}
-        {{ form_row(registrationForm.email) }}
-        {{ form_row(registrationForm.plainPassword, {
-            label: 'Password'
-        }) }}
-        {{ form_row(registrationForm.agreeTerms) }}
+    <div class="mb-3">
+        <div class="form-group">
+            <div class="row">
+                <div class="col">
+                    {{ form_row(registrationForm.firstName) }}
+                </div>
+                <div class="col">
+                    {{ form_row(registrationForm.lastName) }}
+                </div>
+            </div>
+        </div>
 
+
+        {{ form_row(registrationForm.email) }}
+        <div class="row">
+            <div class="col">
+                {{ form_row(registrationForm.plainPassword.first, {
+                    label: 'Mot de passe'
+                }) }}
+            </div>
+            <div class="col">
+                {{ form_row(registrationForm.plainPassword.second, {
+                    label: 'Répéter vôtre mot de passe'
+                }) }}
+            </div>
+        </div>
+
+        {{ form_row(registrationForm.agreeTerms) }}
+        <p>Vous avez déjà un compte ? Connectez-vous <span><a href="{{ path('app_login') }}">ici</a></span></p>
         <button type="submit" class="btn">Register</button>
+    </div>
+
     {{ form_end(registrationForm) }}
 {% endblock %}
