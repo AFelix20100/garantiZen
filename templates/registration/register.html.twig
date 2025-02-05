@@ -3,9 +3,7 @@
 {% block title %}GarantiZen | Créer un compte{% endblock %}
 
 {% block body %}
-    <h1>Register</h1>
-
-    {{ form_errors(registrationForm) }}
+    <h1>Créer un compte</h1>
 
     {{ form_start(registrationForm) }}
     <div class="mb-3">
@@ -37,7 +35,7 @@
 
         {{ form_row(registrationForm.agreeTerms) }}
         <p>Vous avez déjà un compte ? Connectez-vous <span><a href="{{ path('app_login') }}">ici</a></span></p>
-        <button type="submit" class="btn">Register</button>
+        <button type="submit" class="btn btn-primary">S'inscrire</button>
     </div>
 
     {{ form_end(registrationForm) }}
