@@ -30,7 +30,6 @@ final class CategoryController extends AbstractController
         $category = new Category();
         $form = $this->createForm(CategoryType::class, $category);
         $form->handleRequest($request);
-
         if ($form->isSubmitted() && $form->isValid()) {
             $category->setUser($user);
             $entityManager->persist($category);

@@ -7,6 +7,7 @@ namespace App\Controller;
 use App\Form\ChangePasswordType;
 use App\Form\DeleteAccountType;
 use App\Form\ProfileType;
+use App\Service\MailerService;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Bundle\SecurityBundle\Security;
@@ -23,7 +24,10 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 #[Route('/profile')]
 class UserController extends AbstractController
 {
-    public function __construct(private readonly EntityManagerInterface $entityManager) {}
+    public function __construct(
+        private readonly EntityManagerInterface $entityManager,
+        private MailerService $mailerService
+    ) {}
 
     #[Route('/', name: 'user_profile', methods: ['GET', 'POST'])]
     public function index(Request $request): Response
@@ -76,6 +80,8 @@ class UserController extends AbstractController
             $this->entityManager->flush();
 
             $this->addFlash('success', 'Votre mot de passe a été modifié avec succès.');
+            $this->mailerService->sendEmail($user->getEmail(), 'Modification de mot de passe', 'emails/change_password.html.twig');
+
             return $this->redirectToRoute('user_profile'); // Redirige vers une autre page après modification
         }
 
@@ -96,7 +102,7 @@ class UserController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             if ($form->get('confirm')->isClicked()) {
                 // Supprimer l'utilisateur de la base de données
-//                $this->entityManager->remove($user);
+                $this->entityManager->remove($user);
                 $this->entityManager->flush();
 
                 // Déconnexion de l'utilisateur
@@ -105,7 +111,7 @@ class UserController extends AbstractController
 
                 // Ajouter un message flash pour informer l'utilisateur
                 $this->addFlash('success', 'Votre compte a été supprimé avec succès.');
-
+                $this->mailerService->sendEmail($user->getEmail(), 'Suppression de compte', 'emails/delete_account.html.twig');
                 // Rediriger vers la page d'accueil après la suppression
                 return $this->redirectToRoute('app_home');
             } else {

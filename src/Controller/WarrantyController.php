@@ -2,6 +2,7 @@
 
 namespace App\Controller;
 
+use App\Entity\Category;
 use App\Entity\Warranty;
 use App\Form\WarrantyType;
 use App\Repository\WarrantyRepository;
@@ -33,7 +34,7 @@ final class WarrantyController extends AbstractController
     public function new(Request $request, EntityManagerInterface $entityManager, #[CurrentUser] $user): Response
     {
         $warranty = new Warranty();
-        $form = $this->createForm(WarrantyType::class, $warranty);
+        $form = $this->createForm(WarrantyType::class, $warranty, ['user' => $user]);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
@@ -73,9 +74,9 @@ final class WarrantyController extends AbstractController
 
     #[IsGranted('WARRANTY_EDIT', 'warranty')]
     #[Route('/{id}/edit', name: 'app_warranty_edit', methods: ['GET', 'POST'])]
-    public function edit(Request $request, Warranty $warranty, EntityManagerInterface $entityManager): Response
+    public function edit(#[CurrentUser] $user, Request $request, Warranty $warranty, EntityManagerInterface $entityManager): Response
     {
-        $form = $this->createForm(WarrantyType::class, $warranty);
+        $form = $this->createForm(WarrantyType::class, $warranty, ['user' => $user]);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {

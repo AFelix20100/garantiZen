@@ -4,6 +4,7 @@ namespace App\Controller;
 
 use App\Entity\User;
 use App\Form\RegistrationFormType;
+use App\Service\MailerService;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Bundle\SecurityBundle\Security;
@@ -15,6 +16,10 @@ use Symfony\Component\Security\Http\Authentication\AuthenticationUtils;
 
 class SecurityController extends AbstractController
 {
+    public function __construct(private MailerService $mailerService)
+    {
+    }
+
     #[Route(path: '/se-connecter', name: 'app_login')]
     public function login(AuthenticationUtils $authenticationUtils): Response
     {
@@ -47,8 +52,7 @@ class SecurityController extends AbstractController
             $entityManager->persist($user);
             $entityManager->flush();
 
-            // do anything else you need here, like send an email
-
+            $this->mailerService->sendEmail($user->getEmail(), 'Bienvenue sur notre site', 'emails/welcome.html.twig', ['user' => $user]);
             return $security->login($user, 'form_login', 'main');
         }
 

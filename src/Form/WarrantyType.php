@@ -4,6 +4,7 @@ namespace App\Form;
 
 use App\Entity\Category;
 use App\Entity\Warranty;
+use Doctrine\ORM\EntityRepository;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
@@ -11,15 +12,19 @@ use Symfony\Component\Form\Extension\Core\Type\DateType;
 use Symfony\Component\Form\Extension\Core\Type\IntegerType;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\Form\FormBuilderInterface;
+use Symfony\Component\Form\FormEvent;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints\LessThanOrEqual;
 use Symfony\Component\Validator\Constraints\NotBlank;
 use Symfony\Component\Validator\Constraints\Positive;
+use Symfony\Component\Form\FormEvents;
 
 class WarrantyType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
+        $user = $options['user'];
+
         $builder
             ->add('title', null, [
                 'label' => 'Titre de la garantie',
@@ -30,12 +35,18 @@ class WarrantyType extends AbstractType
                     ]),
                 ],
             ])
+            // Écouteur d'événement pour modifier dynamiquement les choix de catégorie
             ->add('category', EntityType::class, [
                 'label' => 'Catégorie',
                 'class' => Category::class,
                 'choice_label' => 'name',
                 'placeholder' => 'Pas de catégorie',
                 'required' => false,
+                'query_builder' => function (EntityRepository $er) use ($user) {
+                    return $er->createQueryBuilder('c')
+                        ->where('c.user = :user')
+                        ->setParameter('user', $user);
+                },
             ])
             ->add('startDate', DateType::class, [
                 'widget' => 'single_text', // Utilisation d'un champ de type date
@@ -81,12 +92,15 @@ class WarrantyType extends AbstractType
                 'label' => 'Créer la garantie',
                 'attr' => ['class' => 'btn btn-primary'],
             ]);
+
+
     }
 
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
             'data_class' => Warranty::class,
+            'user' => false,
         ]);
     }
 }
