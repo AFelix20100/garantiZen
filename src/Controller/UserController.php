@@ -20,7 +20,6 @@ use Symfony\Component\Security\Http\Attribute\CurrentUser;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 #[IsGranted("ROLE_USER")]
-#[IsGranted('IS_AUTHENTICATED_FULLY')]
 #[Route('/profile')]
 class UserController extends AbstractController
 {

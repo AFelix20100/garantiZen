@@ -16,6 +16,7 @@ use Symfony\Component\Security\Http\Attribute\CurrentUser;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 #[Route('/warranty')]
+#[IsGranted("ROLE_USER")]
 final class WarrantyController extends AbstractController
 {
     public function __construct(private readonly WarrantyService $warrantyService)

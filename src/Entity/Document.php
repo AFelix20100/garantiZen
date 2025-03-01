@@ -3,6 +3,7 @@
 namespace App\Entity;
 
 use App\Repository\DocumentRepository;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: DocumentRepository::class)]
@@ -17,11 +18,11 @@ class Document
     #[ORM\Column(length: 255)]
     private ?string $fileName = null;
 
-    #[ORM\Column]
+    #[ORM\Column(type: Types::DATETIMETZ_IMMUTABLE)]
     private ?\DateTimeImmutable $uploadedAt = null;
 
     #[ORM\ManyToOne(inversedBy: 'documents')]
-    #[ORM\JoinColumn(nullable: false)]
+    #[ORM\JoinColumn(nullable: false, onDelete: 'CASCADE')]
     private ?Warranty $warranty = null;
 
     public function getId(): ?int
@@ -48,7 +49,7 @@ class Document
     #[ORM\PrePersist]
     public function setUploadedAt(): void
     {
-        $this->uploadedAt = new \DateTimeImmutable();
+        $this->uploadedAt = new \DateTimeImmutable('now', new \DateTimeZone('Europe/Paris'));
     }
 
     public function getWarranty(): ?Warranty
