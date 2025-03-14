@@ -58,13 +58,18 @@
         <tr>
             <th scope="col">#</th>
             <th scope="col">Document title</th>
+            <th scope="col">Actions</th>
         </tr>
         </thead>
         <tbody>
         <tr>
             {% for document in warranty.documents %}
                 <th scope="row">{{ document.id }}</th>
-                <td><a href="{{ path('app_document_show', {id: document.id}) }}">{{ document.fileName }}</a></td>
+                <td><a href="{{ path('app_document_show', {id: document.id}) }}">{{ document.originalFileName }}</a></td>
+                <td>
+                    <a href="{{ path('app_document_show', {id: document.id}) }}">show</a>
+                    <a href="{{ path('app_document_delete', {id: document.id}) }}">delete</a>
+                </td>
             {% endfor %}
         </tr>
         </tbody>

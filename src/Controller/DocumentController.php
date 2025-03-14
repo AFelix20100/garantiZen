@@ -8,8 +8,12 @@ use App\Repository\DocumentRepository;
 use App\Service\UploadService;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Bundle\SecurityBundle\Security;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpFoundation\ResponseHeaderBag;
+use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\CurrentUser;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
@@ -100,5 +104,38 @@ final class DocumentController extends AbstractController
         }
 
         return $this->redirectToRoute('app_document_index', [], Response::HTTP_SEE_OTHER);
+    }
+
+    #[Route('/download/{id}', name: 'app_document_download')]
+    public function download(Document $document, #[CurrentUser] $user): BinaryFileResponse
+    {
+        // Vérifier si l'utilisateur connecté a le droit de télécharger le document
+        if ($document->getWarranty()->getUser() !== $user) {
+            // Si l'utilisateur n'a pas accès, on génère une exception d'accès refusé
+            throw new AccessDeniedHttpException('Vous n\'avez pas l\'autorisation de télécharger ce document.');
+        }
+
+        // Définir le chemin complet vers le fichier
+        $filePath = $this->getParameter('document_directory') . DIRECTORY_SEPARATOR .
+            $document->getWarranty()->getUser()->getId() . DIRECTORY_SEPARATOR .
+            $document->getWarranty()->getId() . DIRECTORY_SEPARATOR .
+            $document->getFileName();
+
+        // Vérifier si le fichier existe
+        if (!file_exists($filePath)) {
+            throw $this->createNotFoundException('Fichier non trouvé.');
+        }
+
+        // Récupérer le nom original depuis la base de données
+        $originalFilename = $document->getOriginalFileName();
+
+        // Créer la réponse binaire pour le téléchargement du fichier
+        $response = new BinaryFileResponse($filePath);
+        $response->setContentDisposition(
+            ResponseHeaderBag::DISPOSITION_ATTACHMENT, // Force le téléchargement
+            $originalFilename // Nom du fichier tel qu'il doit apparaître pour l'utilisateur
+        );
+
+        return $response;
     }
 }
