@@ -18,6 +18,9 @@ class Document
     #[ORM\Column(length: 255)]
     private ?string $fileName = null;
 
+    #[ORM\Column(length: 255)]
+    private ?string $originalFileName = null;
+
     #[ORM\Column(type: Types::DATETIMETZ_IMMUTABLE)]
     private ?\DateTimeImmutable $uploadedAt = null;
 
@@ -38,6 +41,18 @@ class Document
     public function setFileName(string $fileName): static
     {
         $this->fileName = $fileName;
+
+        return $this;
+    }
+
+    public function getOriginalFileName(): ?string
+    {
+        return $this->originalFileName;
+    }
+
+    public function setOriginalFileName(string $originalFileName): static
+    {
+        $this->originalFileName = $originalFileName;
 
         return $this;
     }

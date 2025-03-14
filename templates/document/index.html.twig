@@ -19,7 +19,7 @@
         {% for document in documents %}
             <tr>
                 <td>{{ document.id }}</td>
-                <td>{{ document.fileName }}</td>
+                <td>{{ document.originalFileName }}</td>
                 <td>{{ document.warranty.title }}</td>
                 <td>{{ document.uploadedAt ? document.uploadedAt|date('Y-m-d H:i:s') : '' }}</td>
                 <td>

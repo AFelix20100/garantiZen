@@ -7,7 +7,9 @@ use App\Entity\Warranty;
 use Doctrine\ORM\EntityRepository;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\FileType;
 use Symfony\Component\Form\FormBuilderInterface;
+use Symfony\Component\Validator\Constraints\File;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
 class DocumentType extends AbstractType
@@ -17,7 +19,23 @@ class DocumentType extends AbstractType
         $user = $options['user'];
 
         $builder
-            ->add('fileName')
+            ->add('file', FileType::class, [
+                'label' => 'File',
+                'mapped' => false,
+                'required' => true,
+                'constraints' => [
+                    new File([
+                        'maxSize' => '5M',
+                        'mimeTypes' => [
+                            'application/pdf',
+                            'application/x-pdf',
+                            'image/jpeg',
+                            'image/png'
+                        ],
+                        'mimeTypesMessage' => 'Please upload a valid PDF document (pdf, jpeg)',
+                    ])
+                ],
+            ])
             ->add('warranty', EntityType::class, [
                 'class' => Warranty::class,
                 'label' => 'Warranty',
