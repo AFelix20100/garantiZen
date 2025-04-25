@@ -24,3 +24,19 @@ services:
     ports:
       - "1080:1080"
       - "1025:1025"
+  mariadb:
+    image: mariadb:11.7.2
+    container_name: mariadb
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: garantiZen
+      MYSQL_USER: symfony
+      MYSQL_PASSWORD: symfony
+    volumes:
+      - db_data:/var/lib/mysql
+    ports:
+      - "3330:3306"
+
+volumes:
+  db_data:
