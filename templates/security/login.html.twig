@@ -1,43 +1,72 @@
-{% extends 'base.html.twig' %}
+    {% extends 'base.html.twig' %}
 
-{% block title %}Se connecter | GarantiZen{% endblock %}
+    {% block title %}Se connecter | GarantiZen{% endblock %}
 
-{% block body %}
-    <form method="post">
-        {% if error %}
-            <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
-        {% endif %}
+    {% block body %}
+        <!-- Content
+            ============================================= -->
+        <section id="content">
+            <div class="content-wrap py-0">
 
-        {% if app.user %}
-            <div class="mb-3">
-                Vous êtes connecté en tant que {{ app.user.userIdentifier }}, <a href="{{ path('app_logout') }}">Déconnexion</a>
+                <div class="section p-0 m-0 h-100 position-absolute" style="background: url('images/1.jpg') center center no-repeat; background-size: cover;"></div>
+
+                <div class="section bg-transparent min-vh-100 p-0 m-0">
+                    <div class="vertical-middle">
+                        <div class="container-fluid py-5 mx-auto">
+                            <div class="text-center">
+                                <a href="{{ path('app_home') }}"><img src="{{ asset('demos/saas-2/images/logo.png') }}" alt="Canvas Logo"></a>
+                            </div>
+
+                            <div class="card mx-auto rounded-0 border-0" style="max-width: 400px; background-color: rgba(255,255,255,0.93);">
+                                <div class="card-body" style="padding: 40px;">
+                                    <form id="login-form" name="login-form" class="mb-0" method="post">
+                                        {% if error %}
+                                            <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+                                        {% endif %}
+
+                                        {% if app.user %}
+                                            <div class="mb-3">
+                                                Vous êtes connecté en tant que {{ app.user.userIdentifier }}, <a href="{{ path('app_logout') }}">Déconnexion</a>
+                                            </div>
+                                        {% endif %}
+                                        <div class="d-flex justify-content-center">
+                                            <h3>Connectez-vous !</h3>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-12 form-group">
+                                                <label for="username">Adresse email</label>
+                                                <input type="email" value="{{ last_username }}" name="_username" id="username" class="form-control not-dark" autocomplete="email" required autofocus>
+                                            </div>
+
+                                            <div class="col-12 form-group">
+                                                <label for="password">Mot de passe</label>
+                                                <input type="password" name="_password" id="password" class="form-control not-dark" autocomplete="current-password" required>
+                                            </div>
+
+                                            <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+                                            <div class="col-12 form-group">
+                                                <div class="d-flex justify-content-center">
+                                                    <button type="submit" class="button button-3d button-black m-0" name="login-form-submit">Se connecter</button>
+                                                </div>
+                                                <div class="d-flex justify-content-left mt-3">
+                                                    <a href="{{ path('app_forgot_password_request') }}">Vous avez oublié votre mot de passe ?</a>
+                                                </div>
+                                                <div class="d-flex justify-content-left mt-3">
+                                                    <p>Nouveau ? Créer un compte <a href="{{ path('app_register') }}">ici</a> !</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+
+                            <div class="text-center dark mt-3"><small>Copyrights &copy; ARTHUR Félix-Vincent.</small></div>
+                        </div>
+                    </div>
+                </div>
+
             </div>
-        {% endif %}
-
-        <h1 class="h3 mb-3 font-weight-normal">Connexion</h1>
-        <label for="username">Adresse email</label>
-        <input type="email" value="{{ last_username }}" name="_username" id="username" class="form-control" autocomplete="email" required autofocus>
-
-        <label for="password">Mot de passe</label>
-        <input type="password" name="_password" id="password" class="form-control" autocomplete="current-password" required>
-
-        <input type="hidden" name="_csrf_token"
-               value="{{ csrf_token('authenticate') }}"
-        >
-
-        {#
-        Décommentez cette section et ajoutez une option remember_me dans votre firewall pour activer la fonctionnalité "Se souvenir de moi".
-        Voir https://symfony.com/doc/current/security/remember_me.html
-
-        <div class="checkbox mb-3">
-            <input type="checkbox" name="_remember_me" id="_remember_me">
-            <label for="_remember_me">Se souvenir de moi</label>
-        </div>
-        #}
-        <p>Vous avez pas de compte ? Créé en un <span><a href="{{ path('app_register') }}">ici</a></span></p>
-        <p>Vous avez oublié votre mot de passe ? Réinitialiser votre mot de passe <span><a href="{{ path('app_forgot_password_request') }}">ici</a></span></p>
-        <button class="btn btn-lg btn-primary" type="submit">
-            Se connecter
-        </button>
-    </form>
-{% endblock %}
+        </section><!-- #content end -->
+    {% endblock %}

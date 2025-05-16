@@ -20,7 +20,7 @@ use Symfony\Component\Security\Http\Attribute\CurrentUser;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 #[IsGranted("ROLE_USER")]
-#[Route('/profile')]
+#[Route('/profile', name: 'app_user_')]
 class UserController extends AbstractController
 {
     public function __construct(
@@ -28,7 +28,7 @@ class UserController extends AbstractController
         private MailerService $mailerService
     ) {}
 
-    #[Route('/', name: 'user_profile', methods: ['GET', 'POST'])]
+    #[Route('/', name: 'profile', methods: ['GET', 'POST'])]
     public function index(Request $request): Response
     {
         $user = $this->getUser();
@@ -49,13 +49,13 @@ class UserController extends AbstractController
         ]);
     }
 
-    #[Route('/edit', name: 'user_edit', methods: ['GET', 'POST'])]
+    #[Route('/edit', name: 'edit', methods: ['GET', 'POST'])]
     public function edit(): Response
     {
         return $this->render('user/edit.html.twig');
     }
 
-    #[Route('/change-password', name: 'user_change_password', methods: ['GET', 'POST'])]
+    #[Route('/change-password', name: 'change_password', methods: ['GET', 'POST'])]
     public function changePassword(#[CurrentUser] $user, Request $request, UserPasswordHasherInterface $passwordHasher): Response
     {
         $form = $this->createForm(ChangePasswordType::class);
@@ -89,7 +89,7 @@ class UserController extends AbstractController
         ]);
     }
 
-    #[Route('/delete-account', name: 'user_delete', methods: ['GET', 'POST'])]
+    #[Route('/delete-account', name: 'delete', methods: ['GET', 'POST'])]
     public function delete(#[CurrentUser] $user, Request $request, Security $security): Response
     {
         // Créer le formulaire de confirmation de suppression
@@ -125,7 +125,7 @@ class UserController extends AbstractController
         ]);
     }
 
-    #[Route('notifications', name: 'user_notifications', methods: ['GET', 'POST'])]
+    #[Route('notifications', name: 'notifications', methods: ['GET', 'POST'])]
     public function notifications(): Response
     {
         return $this->render('user/notifications.html.twig');

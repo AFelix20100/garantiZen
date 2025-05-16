@@ -1,0 +1,12 @@
+/* ----------------------------------------------------------------
+	Custom CSS
+
+	Add all your Custom Styled CSS here for New Styles or
+	Overwriting Default Theme Styles for Better Handling Updates
+-----------------------------------------------------------------*/
+
+:root {
+	--cnvs-body-font: "Poppins", sans-serif;
+	--cnvs-primary-font: "Poppins", sans-serif;
+	--cnvs-secondary-font: "Poppins", serif;
+}
