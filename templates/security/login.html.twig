@@ -1,72 +1,83 @@
-    {% extends 'base.html.twig' %}
+{% extends 'base.html.twig' %}
 
-    {% block title %}Se connecter | GarantiZen{% endblock %}
+{% block title %}Connexion | GarantiZen{% endblock %}
 
-    {% block body %}
-        <!-- Content
-            ============================================= -->
-        <section id="content">
-            <div class="content-wrap py-0">
+{% block body %}
+    <section id="content">
+        <div class="content-wrap py-0">
+            <!-- Image de fond -->
+            <div class="section p-0 m-0 h-100 position-absolute" style="background: url('{{ asset('images/1.jpg') }}') center center no-repeat; background-size: cover;"></div>
 
-                <div class="section p-0 m-0 h-100 position-absolute" style="background: url('images/1.jpg') center center no-repeat; background-size: cover;"></div>
+            <div class="section bg-transparent min-vh-100 p-0 m-0">
+                <div class="vertical-middle">
+                    <div class="container-fluid py-5 mx-auto">
+                        <!-- Logo -->
+                        <div class="text-center mb-4">
+                            <a href="{{ path('app_home') }}">
+                                <img src="{{ asset('demos/saas-2/images/logo.png') }}" alt="GarantiZen Logo" style="height: 60px;">
+                            </a>
+                        </div>
 
-                <div class="section bg-transparent min-vh-100 p-0 m-0">
-                    <div class="vertical-middle">
-                        <div class="container-fluid py-5 mx-auto">
-                            <div class="text-center">
-                                <a href="{{ path('app_home') }}"><img src="{{ asset('demos/saas-2/images/logo.png') }}" alt="Canvas Logo"></a>
-                            </div>
-
-                            <div class="card mx-auto rounded-0 border-0" style="max-width: 400px; background-color: rgba(255,255,255,0.93);">
-                                <div class="card-body" style="padding: 40px;">
-                                    <form id="login-form" name="login-form" class="mb-0" method="post">
-                                        {% if error %}
-                                            <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
-                                        {% endif %}
-
-                                        {% if app.user %}
-                                            <div class="mb-3">
-                                                Vous êtes connecté en tant que {{ app.user.userIdentifier }}, <a href="{{ path('app_logout') }}">Déconnexion</a>
-                                            </div>
-                                        {% endif %}
-                                        <div class="d-flex justify-content-center">
-                                            <h3>Connectez-vous !</h3>
-                                        </div>
-
-                                        <div class="row">
-                                            <div class="col-12 form-group">
-                                                <label for="username">Adresse email</label>
-                                                <input type="email" value="{{ last_username }}" name="_username" id="username" class="form-control not-dark" autocomplete="email" required autofocus>
-                                            </div>
-
-                                            <div class="col-12 form-group">
-                                                <label for="password">Mot de passe</label>
-                                                <input type="password" name="_password" id="password" class="form-control not-dark" autocomplete="current-password" required>
-                                            </div>
-
-                                            <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
-
-                                            <div class="col-12 form-group">
-                                                <div class="d-flex justify-content-center">
-                                                    <button type="submit" class="button button-3d button-black m-0" name="login-form-submit">Se connecter</button>
-                                                </div>
-                                                <div class="d-flex justify-content-left mt-3">
-                                                    <a href="{{ path('app_forgot_password_request') }}">Vous avez oublié votre mot de passe ?</a>
-                                                </div>
-                                                <div class="d-flex justify-content-left mt-3">
-                                                    <p>Nouveau ? Créer un compte <a href="{{ path('app_register') }}">ici</a> !</p>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </form>
+                        <!-- Carte de connexion -->
+                        <div class="card mx-auto rounded-0 border-0" style="max-width: 400px; background-color: rgba(255,255,255,0.93);">
+                            <div class="card-body p-4">
+                                <!-- Titre -->
+                                <div class="d-flex justify-content-center mb-4">
+                                    <h3>Connectez-vous</h3>
                                 </div>
-                            </div>
 
-                            <div class="text-center dark mt-3"><small>Copyrights &copy; ARTHUR Félix-Vincent.</small></div>
+                                <!-- Message d'erreur -->
+                                {% if error %}
+                                    <div class="alert alert-danger" role="alert">
+                                        {{ error.messageKey|trans(error.messageData, 'security') }}
+                                    </div>
+                                {% endif %}
+
+                                <!-- Message si déjà connecté -->
+                                {% if app.user %}
+                                    <div class="alert alert-info" role="alert">
+                                        Vous êtes déjà connecté en tant que <strong>{{ app.user.userIdentifier }}</strong>.
+                                        <a href="{{ path('app_logout') }}">Se déconnecter</a>
+                                    </div>
+                                {% endif %}
+
+                                <!-- Formulaire -->
+                                <form method="post" id="login-form" name="login-form" class="mb-0">
+                                    <div class="row">
+                                        <div class="col-12 form-group mb-3">
+                                            <label for="username">Adresse email</label>
+                                            <input type="email" value="{{ last_username }}" name="_username" id="username" class="form-control not-dark" autocomplete="email" required autofocus>
+                                        </div>
+
+                                        <div class="col-12 form-group mb-3">
+                                            <label for="password">Mot de passe</label>
+                                            <input type="password" name="_password" id="password" class="form-control not-dark" autocomplete="current-password" required>
+                                        </div>
+
+                                        <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+                                        <div class="col-12 form-group d-flex justify-content-center mt-4">
+                                            <button type="submit" class="button button-3d button-black m-0" name="login-form-submit">
+                                                Se connecter
+                                            </button>
+                                        </div>
+
+                                        <div class="col-12 form-group text-center mt-4">
+                                            <a href="{{ path('app_forgot_password_request') }}">Mot de passe oublié ?</a><br>
+                                            <span class="text-muted">Nouveau ? <a href="{{ path('app_register') }}">Créer un compte</a></span>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- Footer -->
+                        <div class="text-center dark mt-4">
+                            <small class="text-muted">&copy; {{ "now"|date("Y") }} GarantiZen – ARTHUR Félix-Vincent</small>
                         </div>
                     </div>
                 </div>
-
             </div>
-        </section><!-- #content end -->
-    {% endblock %}
+        </div>
+    </section>
+{% endblock %}

@@ -1,42 +1,105 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}GarantiZen | Créer un compte{% endblock %}
+{% block title %}Créer un compte | GarantiZen{% endblock %}
 
 {% block body %}
-    <h1>Créer un compte</h1>
+    <section id="content">
+        <div class="content-wrap py-0">
+            <!-- Image de fond -->
+            <div class="section p-0 m-0 h-100 position-absolute" style="background: url('{{ asset('images/1.jpg') }}') center center no-repeat; background-size: cover;"></div>
 
-    {{ form_start(registrationForm) }}
-    <div class="mb-3">
-        <div class="form-group">
-            <div class="row">
-                <div class="col">
-                    {{ form_row(registrationForm.firstName) }}
-                </div>
-                <div class="col">
-                    {{ form_row(registrationForm.lastName) }}
+            <div class="section bg-transparent min-vh-100 p-0 m-0">
+                <div class="vertical-middle">
+                    <div class="container-fluid py-5 mx-auto">
+                        <!-- Logo -->
+                        <div class="text-center mb-4">
+                            <a href="{{ path('app_home') }}">
+                                <img src="{{ asset('demos/saas-2/images/logo.png') }}" alt="GarantiZen Logo" style="height: 60px;">
+                            </a>
+                        </div>
+
+                        <!-- Carte formulaire -->
+                        <div class="card mx-auto rounded-0 border-0" style="max-width: 500px; background-color: rgba(255,255,255,0.93);">
+                            <div class="card-body p-4">
+                                <div class="d-flex justify-content-center mb-4">
+                                    <h3>Créer un compte</h3>
+                                </div>
+
+                                {{ form_start(registrationForm) }}
+                                <div class="row">
+                                    <div class="col-12 form-group mb-3">
+                                        {{ form_label(registrationForm.email) }}
+                                        {{ form_widget(registrationForm.email, {'attr': {'class': 'form-control not-dark'}}) }}
+                                        {{ form_errors(registrationForm.email) }}
+                                    </div>
+
+                                    <div class="col-12 form-group mb-3">
+                                        {{ form_label(registrationForm.firstName) }}
+                                        {{ form_widget(registrationForm.firstName, {'attr': {'class': 'form-control not-dark'}}) }}
+                                        {{ form_errors(registrationForm.firstName) }}
+                                    </div>
+
+                                    <div class="col-12 form-group mb-3">
+                                        {{ form_label(registrationForm.lastName) }}
+                                        {{ form_widget(registrationForm.lastName, {'attr': {'class': 'form-control not-dark'}}) }}
+                                        {{ form_errors(registrationForm.lastName) }}
+                                    </div>
+
+                                    <div class="col-12 form-group mb-3">
+                                        {{ form_label(registrationForm.plainPassword.first) }}
+                                        {{ form_widget(registrationForm.plainPassword.first, {'attr': {'class': 'form-control not-dark'}}) }}
+
+                                        {% if registrationForm.plainPassword.first.vars.errors|length > 0 %}
+                                            <ul class="text-danger small mt-2 mb-0 ps-3">
+                                                {% for error in registrationForm.plainPassword.first.vars.errors %}
+                                                    <li>{{ error.message }}</li>
+                                                {% endfor %}
+                                            </ul>
+                                        {% endif %}
+                                    </div>
+
+                                    <div class="col-12 form-group mb-3">
+                                        {{ form_label(registrationForm.plainPassword.second) }}
+                                        {{ form_widget(registrationForm.plainPassword.second, {'attr': {'class': 'form-control not-dark'}}) }}
+
+                                        {% if registrationForm.plainPassword.second.vars.errors|length > 0 %}
+                                            <ul class="text-danger small mt-2 mb-0 ps-3">
+                                                {% for error in registrationForm.plainPassword.second.vars.errors %}
+                                                    <li>{{ error.message }}</li>
+                                                {% endfor %}
+                                            </ul>
+                                        {% endif %}
+                                    </div>
+
+                                    <div class="col-12 form-group mb-3">
+                                        <div class="form-check">
+                                            {{ form_widget(registrationForm.agreeTerms, {'attr': {'class': 'form-check-input'}}) }}
+                                            {{ form_label(registrationForm.agreeTerms, null, {'label_attr': {'class': 'form-check-label'}}) }}
+                                        </div>
+                                        {{ form_errors(registrationForm.agreeTerms) }}
+                                    </div>
+
+                                    <div class="col-12 form-group d-flex justify-content-center mt-4">
+                                        <button type="submit" class="button button-3d button-black m-0">
+                                            Créer le compte
+                                        </button>
+                                    </div>
+
+                                    <div class="col-12 form-group text-center mt-4">
+                                        <p>Déjà inscrit ? <a href="{{ path('app_login') }}">Connectez-vous ici</a>.</p>
+                                    </div>
+                                </div>
+                                {{ form_end(registrationForm) }}
+                            </div>
+                        </div>
+
+                        <!-- Footer -->
+                        <div class="text-center dark mt-4">
+                            <small class="text-muted">&copy; {{ "now"|date("Y") }} GarantiZen – ARTHUR Félix-Vincent</small>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
-
-
-        {{ form_row(registrationForm.email) }}
-        <div class="row">
-            <div class="col">
-                {{ form_row(registrationForm.plainPassword.first, {
-                    label: 'Mot de passe'
-                }) }}
-            </div>
-            <div class="col">
-                {{ form_row(registrationForm.plainPassword.second, {
-                    label: 'Répéter vôtre mot de passe'
-                }) }}
-            </div>
-        </div>
-
-        {{ form_row(registrationForm.agreeTerms) }}
-        <p>Vous avez déjà un compte ? Connectez-vous <span><a href="{{ path('app_login') }}">ici</a></span></p>
-        <button type="submit" class="btn btn-primary">S'inscrire</button>
-    </div>
-
-    {{ form_end(registrationForm) }}
+    </section>
 {% endblock %}
