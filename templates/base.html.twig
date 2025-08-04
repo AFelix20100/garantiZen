@@ -69,21 +69,20 @@
                     <!-- #logo end -->
 
                     {% if app.user and is_granted('ROLE_USER') %}
-                        <!-- Utilisateur connecté -->
+                        <!-- Logged-in User -->
                         <div class="header-misc ms-auto d-flex">
 
                             <div class="dropdown align-items-center">
                                 <a href="#" id="userDropdown"
-                                   class="button button-rounded border-contrast-500 rounded-pill d-flex align-items-center gap-2 px-4 py-2 m-0"
-                                   data-bs-toggle="dropdown" aria-expanded="false"
-                                   style="--cnvs-btn-fontsize: 1rem;">
+                                   class="button button-rounded border-contrast-500 rounded-pill d-flex align-items-center gap-2 px-4 py-2 m-0 user-dropdown-toggle"
+                                   data-bs-toggle="dropdown" aria-expanded="false" aria-label="User Menu">
                                     <i class="bi bi-person-circle fs-5"></i>
                                     <span>{{ app.user.firstName ?? 'Profil' }}</span>
                                     <i class="bi bi-caret-down-fill small"></i>
                                 </a>
 
-                                <ul class="dropdown-menu dropdown-menu-end mt-2" aria-labelledby="userDropdown"
-                                    style="min-width: 180px;">
+                                <ul class="dropdown-menu dropdown-menu-end mt-2 user-dropdown-menu"
+                                    aria-labelledby="userDropdown">
                                     <li>
                                         <a class="dropdown-item d-flex align-items-center"
                                            href="{{ path('app_user_profile') }}">
@@ -103,43 +102,44 @@
                             </div>
 
                         </div>
+                    {% endif %}
 
-                        <div class="primary-menu-trigger">
-                            <button class="cnvs-hamburger" type="button" title="Open Mobile Menu">
-                                <span class="cnvs-hamburger-box"><span class="cnvs-hamburger-inner"></span></span>
-                            </button>
-                        </div>
+                    <div class="primary-menu-trigger">
+                        <button class="cnvs-hamburger" type="button" title="Open Mobile Menu">
+                            <span class="cnvs-hamburger-box"><span class="cnvs-hamburger-inner"></span></span>
+                        </button>
+                    </div>
 
-                        <!-- Primary Navigation
-                        ============================================= -->
-                        <nav class="primary-menu with-arrows">
+                    <!-- Primary Navigation
+                    ============================================= -->
+                    <nav class="primary-menu with-arrows">
 
-                            <ul class="one-page-menu menu-container" data-easing="easeInOutExpo" data-speed="1250"
-                                data-offset="65">
-                                <li class="menu-item">
-                                    <a href="{{ path('app_home') }}" class="menu-link">
-                                        <div>Accueil</div>
-                                    </a>
-                                </li>
-                                <li class="menu-item">
-                                    <a href="{{ path('app_warranty_index') }}" class="menu-link">
-                                        <div>Garanties</div>
-                                    </a>
-                                </li>
-                                <li class="menu-item">
-                                    <a href="{{ path('app_category_index') }}" class="menu-link">
-                                        <div>Catégories</div>
-                                    </a>
-                                </li>
-                                <li class="menu-item">
-                                    <a href="{{ path('app_document_index') }}" class="menu-link">
-                                        <div>Documents</div>
-                                    </a>
-                                </li>
-                            </ul>
+                        <ul class="one-page-menu menu-container" data-easing="easeInOutExpo" data-speed="1250"
+                            data-offset="65">
+                            <li class="menu-item">
+                                <a href="{{ path('app_home') }}" class="menu-link">
+                                    <div>Accueil</div>
+                                </a>
+                            </li>
+                            <li class="menu-item">
+                                <a href="{{ path('app_warranty_index') }}" class="menu-link">
+                                    <div>Garanties</div>
+                                </a>
+                            </li>
+                            <li class="menu-item">
+                                <a href="{{ path('app_category_index') }}" class="menu-link">
+                                    <div>Catégories</div>
+                                </a>
+                            </li>
+                            <li class="menu-item">
+                                <a href="{{ path('app_document_index') }}" class="menu-link">
+                                    <div>Documents</div>
+                                </a>
+                            </li>
+                        </ul>
 
-                        </nav><!-- #primary-menu end -->
-                    {% else %}
+                    </nav><!-- #primary-menu end -->
+                    {% if not app.user %}
                         <!-- Utilisateur non connecté -->
                         <div class="header-misc ms-auto d-flex gap-3">
                             <a href="{{ path('app_login') }}"

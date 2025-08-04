@@ -3,91 +3,77 @@
 {% block title %}Garanties Disponibles{% endblock %}
 
 {% block body %}
-    <div id="section-warranties" class="page-section pb-5" style="background: linear-gradient(to bottom, transparent 40%, rgba(var(--bs-primary-rgb), .1) 40%);">
-        <div class="container py-5">
+<div id="section-warranties" class="page-section pb-5 bg-gradient-primary">
+    <div class="container py-5">
 
-            <div class="text-center mb-5">
-                <h3 class="display-4 fw-bolder ls1 mb-3 position-relative">
-                    <span class="gradient-text gradient-color">Garanties</span> Disponibles
-                </h3>
-                <p class="lead">
-                    Découvrez vos garanties, leurs catégories et leurs durées pour mieux protéger vos achats.
-                </p>
-                <a href="{{ path('app_warranty_new') }}" class="button button-border button-large rounded-pill m-0">
-                    Ajouter une garantie
-                </a>
-            </div>
+        <div class="text-center mb-5">
+            <h3 class="display-4 fw-bolder ls1 mb-3 position-relative">
+                <span class="gradient-text gradient-color">Garanties</span> Disponibles
+            </h3>
+            <p class="lead">
+                Découvrez vos garanties, leurs catégories et leurs durées pour mieux protéger vos achats.
+            </p>
+            <a href="{{ path('app_warranty_new') }}" class="button button-border button-large rounded-pill m-0">
+                Ajouter une garantie
+            </a>
+        </div>
 
-            <div class="row align-items-stretch g-4">
-                {% if warranties|length > 0 %}
-                    {% for warranty in warranties %}
-                        <div class="col-lg-4 col-md-6 col-sm-12">
-                            <div class="entry d-flex flex-column h-100 mb-0 bg-contrast-0 p-4 rounded-xxl" style="--cnvs-post-item-margin:0;">
-                                <div class="entry-image mb-3 text-center">
-                                    <img src="{{ warranty.imageUrl ?? asset('images/warranty-default.svg') }}" alt="{{ warranty.title }}" class="rounded-6" style="max-height:150px; object-fit:contain;">
-                                </div>
+        <div class="row align-items-stretch g-4">
+            {% if warranties|length > 0 %}
+                {% for warranty in warranties %}
+                    <div class="col-lg-4 col-md-6 col-sm-12">
+                        <div class="entry d-flex flex-column h-100 mb-0 bg-light p-4 rounded-xxl shadow-sm">
+                            <div class="entry-image mb-3 text-center">
+                                <img src="{{ warranty.imageUrl|default(asset('images/1.jpg')) }}"
+                                     alt="{{ warranty.title|default('Image de garantie') }}"
+                                     class="rounded-6 img-fluid"
+                                     style="max-height:150px; object-fit:contain;">
+                            </div>
 
-                                <div class="entry-desc mb-auto">
-                                    <div class="badge
-                                    {% if warranty.category %}
-                                        {% if warranty.category.name == 'Electronics' %}
-                                            text-bg-primary
-                                        {% elseif warranty.category.name == 'Furniture' %}
-                                            text-bg-warning
-                                        {% else %}
-                                            text-bg-info
-                                        {% endif %}
-                                    {% else %}
-                                        text-bg-secondary
-                                    {% endif %}
-                                    text-light rounded-pill fw-normal mb-2">
-                                        {{ warranty.category ? warranty.category.name : 'Sans catégorie' }}
-                                    </div>
-                                    <div class="entry-title">
-                                        <h3 class="mb-0 fs-5 font-body fw-medium">
-                                            <a href="{{ path('app_warranty_show', {'id': warranty.id}) }}">{{ warranty.title }}</a>
-                                        </h3>
-                                    </div>
+                            <div class="entry-desc mb-auto">
+                                <div class="badge text-light rounded-pill fw-normal mb-2"
+                                     style="background-color: {{ warranty.category.color|default('#6c757d') }};">
+                                    {{ warranty.category.name|default('Sans catégorie') }}
                                 </div>
-                                <div class="d-flex text-contrast-600 border-top mt-3 pt-3 small justify-content-between">
-                                    <span>Début : {{ warranty.startDate ? warranty.startDate|date('d/m/Y') : 'N/A' }}</span>
-                                    <span>Fin : {{ warranty.endDate ? warranty.endDate|date('d/m/Y') : 'N/A' }}</span>
-                                </div>
-                                <div class="d-flex text-contrast-600 border-top pt-2 small justify-content-between">
-                                <span>
-                                    Durée : {{ warranty.duration }}
-                                    {% if warranty.durationUnit == 'Y' %}
-                                        an{{ warranty.duration > 1 ? 's' : '' }}
-                                    {% elseif warranty.durationUnit == 'M' %}
-                                        mois
-                                    {% else %}
-                                        unité non définie
-                                    {% endif %}
-                                </span>
-                                    <a href="{{ path('app_warranty_edit', {'id': warranty.id}) }}" class="btn btn-sm btn-outline-primary">
-                                        Modifier
-                                    </a>
+                                <div class="entry-title">
+                                    <h3 class="mb-0 fs-5 font-body fw-medium">
+                                        <a href="{{ path('app_warranty_show', {'id': warranty.id}) }}">{{ warranty.title }}</a>
+                                    </h3>
                                 </div>
                             </div>
+                            <div class="d-flex text-muted border-top mt-3 pt-3 small justify-content-between">
+                                <span>Début : {{ warranty.startDate|date('d/m/Y')|default('N/A') }}</span>
+                                <span>Fin : {{ warranty.endDate|date('d/m/Y')|default('N/A') }}</span>
+                            </div>
+                            <div class="d-flex text-muted border-top pt-2 small justify-content-between">
+                                <span>
+                                    Durée : {% include 'warranty/partials/duration.html.twig' with { 'duration': warranty.duration, 'durationUnit': warranty.durationUnit } %}
+                                </span>
+                                <a href="{{ path('app_warranty_edit', {'id': warranty.id}) }}" class="btn btn-sm btn-outline-primary">
+                                    Modifier
+                                </a>
+                            </div>
                         </div>
-                    {% endfor %}
-                {% else %}
-                    <p class="text-center fst-italic">Aucune garantie disponible.</p>
-                {% endif %}
-            </div>
-
-            <div class="row justify-content-center text-center p-lg-6 p-5 rounded-xxl gx-0 dark mt-5 mt-lg-6" style="background: url('{{ asset('demos/saas-2/images/new/footer-promo.svg') }}'); background-position: center center; background-size: cover;">
-                <div class="col-lg-8 text-center">
-                    <div class="position-relative z-1">
-                        <h3 class="display-4 fw-bolder text-white mb-3 ls-n-1">Commencez à protéger vos achats !</h3>
-                        <p class="lead">Ajoutez vos garanties facilement et suivez leur évolution pour une meilleure gestion.</p>
-                        <a href="{{ path('app_warranty_new') }}" class="button button-xlarge bg-white text-dark rounded-pill h-op-09 m-0 px-5 py-3">
-                            Ajouter une garantie <i class="fa-solid fa-arrow-right ms-1"></i>
-                        </a>
                     </div>
+                {% endfor %}
+            {% else %}
+                <p class="text-center fst-italic">Aucune garantie disponible.</p>
+            {% endif %}
+        </div>
+
+        <div class="row justify-content-center text-center p-lg-6 p-5 rounded-xxl gx-0 dark mt-5 mt-lg-6 bg-cover"
+             style="background-image: url('{{ asset('demos/saas-2/images/new/footer-promo.svg') }}');">
+            <div class="col-lg-8 text-center">
+                <div class="position-relative z-1">
+                    <h3 class="display-4 fw-bolder text-white mb-3 ls-n-1">Commencez à protéger vos achats !</h3>
+                    <p class="lead">Ajoutez vos garanties facilement et suivez leur évolution pour une meilleure gestion.</p>
+                    <a href="{{ path('app_warranty_new') }}" class="button button-xlarge bg-white text-dark rounded-pill h-op-09 m-0 px-5 py-3">
+                        Ajouter une garantie <i class="fa-solid fa-arrow-right ms-1"></i>
+                    </a>
                 </div>
             </div>
-
         </div>
+
     </div>
+</div>
 {% endblock %}

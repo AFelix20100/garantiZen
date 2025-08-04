@@ -1,0 +1,8 @@
+{{ warranty.duration }}
+{% if warranty.durationUnit == 'Y' %}
+    an{{ warranty.duration > 1 ? 's' : '' }}
+{% elseif warranty.durationUnit == 'M' %}
+    mois
+{% else %}
+    unité non définie
+{% endif %}
