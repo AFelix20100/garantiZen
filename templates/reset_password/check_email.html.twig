@@ -3,9 +3,48 @@
 {% block title %}Password Reset Email Sent{% endblock %}
 
 {% block body %}
-    <p>
-        If an account matching your email exists, then an email was just sent that contains a link that you can use to reset your password.
-        This link will expire in {{ resetToken.expirationMessageKey|trans(resetToken.expirationMessageData, 'ResetPasswordBundle') }}.
-    </p>
-    <p>If you don't receive an email please check your spam folder or <a href="{{ path('app_forgot_password_request') }}">try again</a>.</p>
+<section id="content">
+    <div class="content-wrap py-0">
+        <!-- Background Image -->
+        <div class="section p-0 m-0 h-100 position-absolute"
+             style="background: url('{{ asset('images/1.jpg') }}') center center no-repeat; background-size: cover;"></div>
+
+        <div class="section bg-transparent min-vh-100 p-0 m-0">
+            <div class="vertical-middle">
+                <div class="container-fluid py-5 mx-auto">
+                    <!-- Logo -->
+                    <div class="text-center mb-4">
+                        <a href="{{ path('app_home') }}">
+                            <img src="{{ asset('demos/saas-2/images/logo.png') }}" alt="GarantiZen Logo"
+                                 style="height: 60px;">
+                        </a>
+                    </div>
+
+                    <!-- Email Sent Card -->
+                    <div class="card mx-auto rounded-0 border-0 bg-light" style="max-width: 500px;">
+                        <div class="card-body p-4">
+                            <!-- Title -->
+                            <div class="text-center mb-4">
+                                <h3 class="h5">Email de réinitialisation envoyé</h3>
+                            </div>
+
+                            <p>
+                                Si un compte correspondant à votre adresse e-mail existe, un e-mail contenant un lien pour réinitialiser votre mot de passe vient d'être envoyé.
+                                Ce lien expirera dans {{ resetToken.expirationMessageKey|trans(resetToken.expirationMessageData, 'ResetPasswordBundle') }}.
+                            </p>
+                            <p>
+                                Si vous ne recevez pas d'e-mail, vérifiez votre dossier spam ou <a href="{{ path('app_forgot_password_request') }}">réessayez</a>.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Footer -->
+                    <div class="text-center dark mt-4">
+                        <small class="text-muted">&copy; {{ "now"|date("Y") }} GarantiZen – ARTHUR Félix-Vincent</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
 {% endblock %}

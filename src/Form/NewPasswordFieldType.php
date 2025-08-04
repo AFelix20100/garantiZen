@@ -23,14 +23,14 @@ class NewPasswordFieldType extends AbstractType
                 'type' => PasswordType::class,
                 'mapped' => false,
                 'first_options' => [
-                    'label' => 'New password',
+                    'label' => 'Nouveau mot de passe',
                     'constraints' => [
                         new NotBlank([
-                            'message' => 'Please enter a password',
+                            'message' => 'Veuillez entrer un mot de passe',
                         ]),
                         new Length([
                             'min' => 12,
-                            'minMessage' => 'Your password should be at least {{ limit }} characters',
+                            'minMessage' => 'Votre mot de passe doit contenir au moins {{ limit }} caractères',
                             'max' => 4096,
                         ]),
                         new PasswordStrength(),
@@ -38,9 +38,9 @@ class NewPasswordFieldType extends AbstractType
                     ],
                 ],
                 'second_options' => [
-                    'label' => 'Repeat password',
+                    'label' => 'Répétez le mot de passe',
                 ],
-                'invalid_message' => 'The password fields must match.',
+                'invalid_message' => 'Les champs de mot de passe doivent correspondre.',
                 'options' => [
                     'attr' => ['autocomplete' => 'new-password'],
                 ],

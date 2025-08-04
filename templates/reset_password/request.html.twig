@@ -3,20 +3,56 @@
 {% block title %}Reset your password{% endblock %}
 
 {% block body %}
-    {% for flash_error in app.flashes('reset_password_error') %}
-        <div class="alert alert-danger" role="alert">{{ flash_error }}</div>
-    {% endfor %}
-    <h1>Reset your password</h1>
+    <section id="content">
+        <div class="content-wrap py-0">
+            <!-- Image de fond -->
+            <div class="section p-0 m-0 h-100 position-absolute"
+                 style="background: url('{{ asset('images/1.jpg') }}') center center no-repeat; background-size: cover;"></div>
 
-    {{ form_start(requestForm) }}
-        {{ form_row(requestForm.email) }}
-        <div>
-            <small>
-                Enter your email address, and we will send you a
-                link to reset your password.
-            </small>
+            <div class="section bg-transparent min-vh-100 p-0 m-0">
+                <div class="vertical-middle">
+                    <div class="container-fluid py-5 mx-auto">
+                        <!-- Logo -->
+                        <div class="text-center mb-4">
+                            <a href="{{ path('app_home') }}">
+                                <img src="{{ asset('demos/saas-2/images/logo.png') }}" alt="GarantiZen Logo"
+                                     style="height: 60px;">
+                            </a>
+                        </div>
+
+                        <!-- Carte de connexion -->
+                        <div class="card mx-auto rounded-0 border-0 bg-light" style="max-width: 500px;">
+                            <div class="card-body p-4">
+                                <!-- Titre -->
+                                <div class="text-center mb-4">
+                                    <h3 class="h5">Réinitialiser votre mot de passe</h3>
+                                </div>
+
+                                {{ form_start(requestForm, {'attr': {'class': 'needs-validation', 'novalidate': 'novalidate'}}) }}
+                                <div class="mb-3">
+                                    {{ form_label(requestForm.email, 'Adresse e-mail', {'label_attr': {'class': 'form-label'}}) }}
+                                    {{ form_widget(requestForm.email, {'attr': {'class': 'form-control', 'placeholder': 'Entrez votre e-mail'}}) }}
+                                    {{ form_errors(requestForm.email) }}
+                                </div>
+                                <div class="text-muted mb-3">
+                                    <small>
+                                        Entrez votre adresse e-mail, et nous vous enverrons un lien pour réinitialiser votre mot de passe.
+                                    </small>
+                                </div>
+
+                                <button class="btn btn-primary w-100">Envoyer l'email de réinitialisation du mot de passe</button>
+                                {{ form_end(requestForm) }}
+                            </div>
+                        </div>
+
+                        <!-- Footer -->
+                        <div class="text-center dark mt-4">
+                            <small class="text-muted">&copy; {{ "now"|date("Y") }} GarantiZen – ARTHUR
+                                Félix-Vincent</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
-
-        <button class="btn btn-primary">Send password reset email</button>
-    {{ form_end(requestForm) }}
+    </section>
 {% endblock %}
