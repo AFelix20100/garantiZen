@@ -41,7 +41,7 @@ class UserController extends AbstractController
             $this->entityManager->flush();
 
             $this->addFlash('success', 'Vos informations ont été mises à jour.');
-            return $this->redirectToRoute('user_profile');
+            return $this->redirectToRoute('app_user_profile');
         }
         return $this->render('user/profile.html.twig',
         [
@@ -63,12 +63,12 @@ class UserController extends AbstractController
 
         if ($form->isSubmitted() && $form->isValid()) {
             $currentPassword = $form->get('currentPassword')->getData();
-            $newPassword = $form->get('newPassword')->getData();
+            $newPassword = $form->get('plainPassword')['newPassword']->getData();
 
             // Vérifie que le mot de passe actuel est correct
             if (!$passwordHasher->isPasswordValid($user, $currentPassword)) {
                 $this->addFlash('danger', 'Le mot de passe actuel est incorrect.');
-                return $this->redirectToRoute('user_change_password');
+                return $this->redirectToRoute('app_user_change_password');
             }
 
             // Hash et met à jour le mot de passe
@@ -81,7 +81,7 @@ class UserController extends AbstractController
             $this->addFlash('success', 'Votre mot de passe a été modifié avec succès.');
             $this->mailerService->sendEmail($user->getEmail(), 'Modification de mot de passe', 'emails/change_password.html.twig');
 
-            return $this->redirectToRoute('user_profile'); // Redirige vers une autre page après modification
+            return $this->redirectToRoute('app_user_profile'); // Redirige vers une autre page après modification
         }
 
         return $this->render('user/change_password.html.twig', [
@@ -115,7 +115,7 @@ class UserController extends AbstractController
                 return $this->redirectToRoute('app_home');
             } else {
                 // Si l'utilisateur a cliqué sur "Annuler", rediriger vers la page de profil
-                return $this->redirectToRoute('user_profile');
+                return $this->redirectToRoute('app_user_profile');
             }
         }
 

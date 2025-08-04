@@ -1,11 +1,11 @@
 - Fonctionnalités Essentielles
 
     - Gestion des Utilisateurs
-        Création de compte utilisateur (formulaire d'inscription).
-        Connexion utilisateur avec gestion des sessions.
-        Réinitialisation du mot de passe par email.
-        Gestion du profil utilisateur (modifier email, mot de passe).
-        Gestion des rôles (ROLE_USER, ROLE_ADMIN).
+        Création de compte utilisateur (formulaire d'inscription). OK
+        Connexion utilisateur avec gestion des sessions. OK
+        Réinitialisation du mot de passe par email. OK
+        Gestion du profil utilisateur (modifier email, mot de passe). OK
+        Gestion des rôles (ROLE_USER, ROLE_ADMIN). OK
 
     - Gestion des Garanties
         Ajouter une nouvelle garantie (nom, catégorie, date de début, durée en mois ou années).

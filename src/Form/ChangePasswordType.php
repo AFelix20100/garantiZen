@@ -24,25 +24,7 @@ class ChangePasswordType extends AbstractType
                     new NotBlank(['message' => 'Veuillez entrer votre mot de passe actuel.']),
                 ],
             ])
-            ->add('newPassword', RepeatedType::class, [
-                'type' => PasswordType::class,
-                'invalid_message' => 'Les mots de passe doivent correspondre.',
-                'required' => true,
-                'first_options' => [
-                    'label' => 'Nouveau mot de passe',
-                ],
-                'second_options' => [
-                    'label' => 'Confirmer le nouveau mot de passe',
-                ],
-                'constraints' => [
-                    new NotBlank(['message' => 'Veuillez entrer un nouveau mot de passe.']),
-                    new Length([
-                        'min' => 12,
-                        'minMessage' => 'Le mot de passe doit contenir au moins {{ limit }} caractères.',
-                        'max' => 4096, // Symfony recommande cette limite pour la sécurité
-                    ]),
-                ],
-            ])
+            ->add('plainPassword', NewPasswordFieldType::class)
             ->add('save', SubmitType::class, [
                 'label' => 'Modifier le mot de passe',
                 'attr' => ['class' => 'btn btn-primary'],

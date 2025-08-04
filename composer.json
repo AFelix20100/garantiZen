@@ -95,7 +95,7 @@
         }
     },
     "require-dev": {
-        "doctrine/doctrine-fixtures-bundle": "^4.0",
+        "doctrine/doctrine-fixtures-bundle": "^4.1",
         "friendsofphp/php-cs-fixer": "^3.65",
         "phpunit/phpunit": "^9.5",
         "symfony/browser-kit": "7.2.*",
