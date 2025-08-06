@@ -22,14 +22,14 @@
             {% if warranties|length > 0 %}
                 {% for warranty in warranties %}
                     <div class="col-lg-4 col-md-6 col-sm-12">
-                        <div class="entry d-flex flex-column h-100 mb-0 bg-light p-4 rounded-xxl shadow-sm">
+                        <div class="entry d-flex flex-column h-100 mb-0 bg-light p-4 rounded-xxl shadow-sm position-relative">
+                            <a href="{{ path('app_warranty_show', {'id': warranty.id}) }}" class="stretched-link"></a>
                             <div class="entry-image mb-3 text-center">
-                                <img src="{{ warranty.imageUrl|default(asset('images/1.jpg')) }}"
+                                <img src="{{ warranty.image|default(asset('images/1.jpg')) }}"
                                      alt="{{ warranty.title|default('Image de garantie') }}"
                                      class="rounded-6 img-fluid"
                                      style="max-height:150px; object-fit:contain;">
                             </div>
-
                             <div class="entry-desc mb-auto">
                                 <div class="badge text-light rounded-pill fw-normal mb-2"
                                      style="background-color: {{ warranty.category.color|default('#6c757d') }};">
@@ -37,7 +37,7 @@
                                 </div>
                                 <div class="entry-title">
                                     <h3 class="mb-0 fs-5 font-body fw-medium">
-                                        <a href="{{ path('app_warranty_show', {'id': warranty.id}) }}">{{ warranty.title }}</a>
+                                        {{ warranty.title }}
                                     </h3>
                                 </div>
                             </div>

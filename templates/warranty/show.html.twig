@@ -3,80 +3,169 @@
 {% block title %}Warranty{% endblock %}
 
 {% block body %}
-    <h1>Warranty</h1>
+    <section id="content">
+        <div class="content-wrap">
+            <div class="container">
+                <div class="row gx-5 col-mb-80">
+                    <main class="postcontent col-lg-12">
+                        <div class="single-product">
+                            <div class="product">
+                                <div class="row gutter-40">
+                                    <div class="col-md-6">
+                                        <div class="product-image text-center">
+                                            <img src="{{ warranty.image|default(asset('images/1.jpg')) }}"
+                                                 alt="{{ warranty.title|default('Image de garantie') }}"
+                                                 class="rounded-3 img-fluid"
+                                                 style="max-height:250px; object-fit:contain;">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 product-desc">
+                                        <div class="d-flex align-items-center justify-content-between mb-2">
+                                            <h2 class="mb-0">{{ warranty.title }}</h2>
+                                            <span class="badge d-inline-block"
+                                                  style="background-color: {{ warranty.category.color|default('#6c757d') }};">
+                                                {{ warranty.category.name ?? 'Sans catégorie' }}
+                                            </span>
+                                        </div>
+                                        <ul class="list-group list-group-flush mb-3">
+                                            <li class="list-group-item">
+                                                <strong>Début
+                                                    :</strong> {{ warranty.startDate ? warranty.startDate|date('d/m/Y') : 'N/A' }}
+                                            </li>
+                                            <li class="list-group-item">
+                                                <strong>Fin
+                                                    :</strong> {{ warranty.endDate ? warranty.endDate|date('d/m/Y') : 'N/A' }}
+                                            </li>
+                                            <li class="list-group-item">
+                                                <strong>Durée :</strong>
+                                                {{ warranty.duration }}
+                                                {% if warranty.durationUnit == 'Y' %}
+                                                    an{{ warranty.duration > 1 ? 's' : '' }}
+                                                {% elseif warranty.durationUnit == 'M' %}
+                                                    mois
+                                                {% else %}
+                                                    unité non définie
+                                                {% endif %}
+                                            </li>
+                                            <li class="list-group-item">
+                                                <strong>Temps restant
+                                                    :</strong> {{ remainingTime.formatted|default('N/A') }}
+                                            </li>
+                                            <li class="list-group-item">
+                                                <strong>Documents :</strong>
+                                                {% if warranty.documents|length > 0 %}
+                                                    <ul class="mb-0">
+                                                        {% for document in warranty.documents %}
+                                                            <li>
+                                                                <a href="{{ path('app_document_show', {id: document.id}) }}">
+                                                                    {{ document.originalFileName }}
+                                                                </a>
+                                                            </li>
+                                                        {% endfor %}
+                                                    </ul>
+                                                {% else %}
+                                                    Aucun document lié.
+                                                {% endif %}
+                                            </li>
+                                        </ul>
+                                        <div class="d-flex gap-2 mb-2">
+                                            <a href="{{ path('app_warranty_edit', {'id': warranty.id}) }}"
+                                               class="btn btn-outline-primary">Modifier</a>
+                                            <a href="{{ path('app_warranty_index') }}"
+                                               class="btn btn-outline-secondary">Retour</a>
+                                        </div>
+                                        <div class="text-muted small text-end">
+                                            Créée
+                                            le {{ warranty.createdAt ? warranty.createdAt|date('d/m/Y H:i') : 'N/A' }}
+                                        </div>
+                                    </div>
+                                    <div class="w-100"></div>
+                                    <div class="col-12 mt-5">
+                                        <div class="mb-0">
+                                            <ul class="nav canvas-tabs tabs nav-tabs mb-3" id="tab-1" role="tablist"
+                                                style="--bs-nav-link-font-weight: 500;">
+                                                <li class="nav-item" role="presentation">
+                                                    <button class="nav-link active" id="canvas-tabs-1-tab"
+                                                            data-bs-toggle="pill" data-bs-target="#tabs-1"
+                                                            type="button" role="tab" aria-controls="canvas-tabs-1"
+                                                            aria-selected="true"><i
+                                                                class="me-1 bi-justify"></i>
+                                                        <span>Description</span>
+                                                    </button>
+                                                </li>
+                                                <li class="nav-item" role="presentation">
+                                                    <button class="nav-link" id="canvas-tabs-2-tab"
+                                                            data-bs-toggle="pill" data-bs-target="#tabs-2"
+                                                            type="button" role="tab" aria-controls="canvas-tabs-2"
+                                                            aria-selected="true"><i
+                                                                class="me-1 bi-justify"></i>
+                                                        <span>Document(s)</span>
+                                                    </button>
+                                                </li>
+                                                <li class="nav-item" role="presentation">
+                                                    <button class="nav-link" id="canvas-tabs-3-tab"
+                                                            data-bs-toggle="pill" data-bs-target="#tabs-3" type="button"
+                                                            role="tab" aria-controls="canvas-tabs-3"
+                                                            aria-selected="false"><i
+                                                                class="me-1 bi-info-circle-fill"></i>
+                                                        <span>Informations complémentaires</span>
+                                                    </button>
+                                                </li>
+                                            </ul>
+                                            <div id="canvas-tab-alt-content" class="tab-content">
+                                                <div class="tab-pane fade show active" id="tabs-1" role="tabpanel"
+                                                     aria-labelledby="canvas-tabs-1-tab" tabindex="0">
+                                                    <p>{{ warranty.description|default('Aucune description disponible.') }}</p>
+                                                </div>
+                                                <div class="tab-pane fade" id="tabs-2" role="tabpanel"
+                                                     aria-labelledby="canvas-tabs-2-tab" tabindex="0">
+                                                    <table class="table table-striped table-bordered">
+                                                        <tbody>
+                                                        <tr>
+                                                            <td>Créée le</td>
+                                                            <td>{{ warranty.createdAt ? warranty.createdAt|date('d/m/Y H:i') : 'N/A' }}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Dernière modification</td>
+                                                            <td>{{ warranty.updatedAt ? warranty.updatedAt|date('d/m/Y H:i') : 'N/A' }}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Identifiant</td>
+                                                            <td>{{ warranty.id }}</td>
+                                                        </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                                <div class="tab-pane fade" id="tabs-3" role="tabpanel"
+                                                     aria-labelledby="canvas-tabs-3-tab" tabindex="0">
+                                                    <table class="table table-striped table-bordered">
+                                                        <tbody>
+                                                        <tr>
+                                                            <td>Créée le</td>
+                                                            <td>{{ warranty.createdAt ? warranty.createdAt|date('d/m/Y H:i') : 'N/A' }}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Dernière modification</td>
+                                                            <td>{{ warranty.updatedAt ? warranty.updatedAt|date('d/m/Y H:i') : 'N/A' }}</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Identifiant</td>
+                                                            <td>{{ warranty.id }}</td>
+                                                        </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
 
-    <table class="table">
-        <tbody>
-            <tr>
-                <th>Id</th>
-                <td>{{ warranty.id }}</td>
-            </tr>
-            <tr>
-                <th>Title</th>
-                <td>{{ warranty.title }}</td>
-            </tr>
-            <tr>
-                <th>Category</th>
-                <td>{{ warranty.category.name ?? "Pas de catégorie liée" }}</td>
-            </tr>
-            <tr>
-                <th>StartDate</th>
-                <td>{{ warranty.startDate ? warranty.startDate|date('d-m-Y') : '' }}</td>
-            </tr>
-            <tr>
-                <th>EndDate</th>
-                <td>{{ warranty.endDate ? warranty.endDate|date('d-m-Y') : '' }}</td>
-            </tr>
-            <tr>
-                <th>CreatedAt</th>
-                <td>{{ warranty.createdAt ? warranty.createdAt|date('d-m-Y H:i:s') : '' }}</td>
-            </tr>
-            <tr>
-                <th>UpdatedAt</th>
-                <td>{{ warranty.updatedAt ? warranty.updatedAt|date('d-m-Y H:i:s') : '' }}</td>
-            </tr>
-            <tr>
-                <th>Temps de la garantie</th>
-                <td>
-                    {{ warranty.duration }}
-                    {% if warranty.durationUnit == 'Y' %}
-                        an(s)
-                    {% elseif warranty.durationUnit == 'M' %}
-                        mois
-                    {% else %}
-                        unité non définie
-                    {% endif %}
-                    <br>
-                    {{ remainingTime.formatted }}
-                </td>
-            </tr>
-        </tbody>
-    </table>
-
-    <table class="table">
-        <thead>
-        <tr>
-            <th scope="col">#</th>
-            <th scope="col">Document title</th>
-            <th scope="col">Actions</th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr>
-            {% for document in warranty.documents %}
-                <th scope="row">{{ document.id }}</th>
-                <td><a href="{{ path('app_document_show', {id: document.id}) }}">{{ document.originalFileName }}</a></td>
-                <td>
-                    <a href="{{ path('app_document_show', {id: document.id}) }}">show</a>
-                    <a href="{{ path('app_document_delete', {id: document.id}) }}">delete</a>
-                </td>
-            {% endfor %}
-        </tr>
-        </tbody>
-    </table>
-    <a href="{{ path('app_warranty_index') }}">back to list</a>
-
-    <a href="{{ path('app_warranty_edit', {'id': warranty.id}) }}">edit</a>
-
-    {{ include('warranty/_delete_form.html.twig') }}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="line"></div>
+                    </main>
+                </div>
+            </div>
+        </div>
+    </section>
 {% endblock %}
