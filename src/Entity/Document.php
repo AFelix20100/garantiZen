@@ -22,11 +22,19 @@ class Document
     private ?string $originalFileName = null;
 
     #[ORM\Column(type: Types::DATETIMETZ_IMMUTABLE)]
+    private ?\DateTimeImmutable $createdAt = null;
+    #[ORM\Column(type: Types::DATETIMETZ_IMMUTABLE)]
     private ?\DateTimeImmutable $uploadedAt = null;
 
     #[ORM\ManyToOne(inversedBy: 'documents')]
     #[ORM\JoinColumn(nullable: false, onDelete: 'CASCADE')]
     private ?Warranty $warranty = null;
+
+    public function __construct()
+    {
+        $this->createdAt = new \DateTimeImmutable('now', new \DateTimeZone('UTC'));
+        $this->uploadedAt = new \DateTimeImmutable('now', new \DateTimeZone('UTC'));
+    }
 
     public function getId(): ?int
     {
@@ -64,7 +72,7 @@ class Document
     #[ORM\PrePersist]
     public function setUploadedAt(): void
     {
-        $this->uploadedAt = new \DateTimeImmutable('now', new \DateTimeZone('Europe/Paris'));
+        $this->uploadedAt = new \DateTimeImmutable('now', new \DateTimeZone('UTC'));
     }
 
     public function getWarranty(): ?Warranty
@@ -77,5 +85,10 @@ class Document
         $this->warranty = $warranty;
 
         return $this;
+    }
+
+    public function getCreatedAt(): ?\DateTimeImmutable
+    {
+        return $this->createdAt;
     }
 }

@@ -20,12 +20,18 @@
 
         <div class="row align-items-stretch g-4">
             {% if warranties|length > 0 %}
+                <div class="d-flex gap-3 mb-3">
+                    <span class="badge bg-primary">Total : {{ total }}</span>
+                    <span class="badge bg-success">Actives : {{ actives }}</span>
+                    <span class="badge bg-danger">Expirées : {{ expirees }}</span>
+                </div>
+
                 {% for warranty in warranties %}
                     <div class="col-lg-4 col-md-6 col-sm-12">
                         <div class="entry d-flex flex-column h-100 mb-0 bg-light p-4 rounded-xxl shadow-sm position-relative">
                             <a href="{{ path('app_warranty_show', {'id': warranty.id}) }}" class="stretched-link"></a>
                             <div class="entry-image mb-3 text-center">
-                                <img src="{{ warranty.image|default(asset('images/1.jpg')) }}"
+                                <img src="{{ warranty.image|default(asset('https://www.cdiscount.com/pdt2/i/s/d/1/700x700/ps5stdchassisd/rw/console-playstation-5-edition-standard-modele-s.jpg')) }}"
                                      alt="{{ warranty.title|default('Image de garantie') }}"
                                      class="rounded-6 img-fluid"
                                      style="max-height:150px; object-fit:contain;">
@@ -35,10 +41,18 @@
                                      style="background-color: {{ warranty.category.color|default('#6c757d') }};">
                                     {{ warranty.category.name|default('Sans catégorie') }}
                                 </div>
-                                <div class="entry-title">
+                                <div class="entry-title d-flex justify-content-between">
                                     <h3 class="mb-0 fs-5 font-body fw-medium">
                                         {{ warranty.title }}
                                     </h3>
+
+                                    <span>
+                                        {% if warrantyIsActive(warranty) %}
+                                            <span class="badge bg-success">Active</span>
+                                        {% else %}
+                                            <span class="badge bg-danger">Expirée</span>
+                                        {% endif %}
+                                    </span>
                                 </div>
                             </div>
                             <div class="d-flex text-muted border-top mt-3 pt-3 small justify-content-between">
@@ -49,7 +63,7 @@
                                 <span>
                                     Durée : {% include 'warranty/partials/duration.html.twig' with { 'duration': warranty.duration, 'durationUnit': warranty.durationUnit } %}
                                 </span>
-                                <a href="{{ path('app_warranty_edit', {'id': warranty.id}) }}" class="btn btn-sm btn-outline-primary">
+                                <a href="{{ path('app_warranty_edit', {'id': warranty.id}) }}" class="btn btn-outline-primary">
                                     Modifier
                                 </a>
                             </div>

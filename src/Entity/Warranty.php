@@ -60,6 +60,8 @@ class Warranty
     public function __construct()
     {
         $this->documents = new ArrayCollection();
+        $this->createdAt = new DateTimeImmutable('now', new \DateTimeZone('UTC'));
+        $this->updatedAt = new DateTimeImmutable('now', new \DateTimeZone('UTC'));
     }
 
     public function getId(): ?int
@@ -108,13 +110,6 @@ class Warranty
         return $this->createdAt;
     }
 
-    #[ORM\PrePersist]
-    public function setCreatedAtValue(): void
-    {
-        $this->createdAt = new DateTimeImmutable('now', new \DateTimeZone('Europe/Paris'));
-        $this->updatedAt = new DateTimeImmutable('now', new \DateTimeZone('Europe/Paris'));
-    }
-
     public function getUpdatedAt(): ?DateTimeImmutable
     {
         return $this->updatedAt;
@@ -123,7 +118,7 @@ class Warranty
     #[ORM\PreUpdate]
     public function setUpdatedAtValue(): void
     {
-        $this->updatedAt = new DateTimeImmutable('now', new \DateTimeZone('Europe/Paris'));
+        $this->updatedAt = new DateTimeImmutable('now', new \DateTimeZone('UTC'));
     }
 
     public function getUser(): ?User

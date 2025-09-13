@@ -2,6 +2,7 @@
 
 namespace App\Repository;
 
+use App\Entity\User;
 use App\Entity\Warranty;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
@@ -14,6 +15,44 @@ class WarrantyRepository extends ServiceEntityRepository
     public function __construct(ManagerRegistry $registry)
     {
         parent::__construct($registry, Warranty::class);
+    }
+
+    public function countActiveGarantiesByUser(User $user): int
+    {
+        $now = new \DateTimeImmutable('now', new \DateTimeZone('UTC'));
+
+        return $this->createQueryBuilder('w')
+            ->select('COUNT(w.id)')
+            ->where('w.endDate >= :now')
+            ->andWhere('w.user = :user')
+            ->setParameter('user', $user)
+            ->setParameter('now', $now)
+            ->getQuery()
+            ->getSingleScalarResult();
+    }
+
+    public function countExpiredGarantiesByUser(User $user): int
+    {
+        $now = new \DateTimeImmutable('now', new \DateTimeZone('UTC'));
+
+        return $this->createQueryBuilder('w')
+            ->select('COUNT(w.id)')
+            ->where('w.endDate < :now')
+            ->andWhere('w.user = :user')
+            ->setParameter('user', $user)
+            ->setParameter('now', $now)
+            ->getQuery()
+            ->getSingleScalarResult();
+    }
+
+    public function countGarantiesByUser(User $user): int
+    {
+        return $this->createQueryBuilder('w')
+            ->select('COUNT(w.id)')
+            ->where('w.user = :user')
+            ->setParameter('user', $user)
+            ->getQuery()
+            ->getSingleScalarResult();
     }
 
     //    /**

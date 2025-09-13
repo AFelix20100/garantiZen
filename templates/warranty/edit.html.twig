@@ -1,13 +1,48 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Edit Warranty{% endblock %}
+{% block title %}Modifier la garantie{% endblock %}
 
 {% block body %}
-    <h1>Edit Warranty</h1>
+    <section id="content" class="py-5 bg-light">
+        <div class="container">
+            <div class="row gx-5 col-mb-80">
+                <main class="postcontent col-lg-12">
+                    <div class="row g-0 shadow-sm rounded overflow-hidden bg-white">
 
-    {{ include('warranty/_form.html.twig', {'button_label': 'Update'}) }}
+                        <!-- Image produit -->
+                        <div class="col-md-5 d-flex align-items-center justify-content-center p-4 bg-light">
+                            <img src="{{ warranty.image|default(asset('images/1.jpg')) }}"
+                                 alt="{{ warranty.title|default('Image de garantie') }}"
+                                 class="img-fluid rounded"
+                                 style="max-height: 300px; object-fit: contain;">
+                        </div>
 
-    <a href="{{ path('app_warranty_index') }}">back to list</a>
+                        <!-- Formulaire édition -->
+                        <div class="col-md-7 p-4">
+                            <h2 class="mb-4 fw-bold">
+                                <i class="bi bi-pencil-square me-2"></i> Modifier la garantie
+                            </h2>
 
-    {{ include('warranty/_delete_form.html.twig') }}
+                            {{ include('warranty/_form.html.twig', {
+                                'button_label': 'Mettre à jour',
+                                'attr': {'class': 'btn btn-primary w-100 fw-semibold py-2'}
+                            }) }}
+
+                            <div class="d-flex gap-2 mt-4 flex-wrap">
+                                <a href="{{ path('app_warranty_show', {'id': warranty.id}) }}"
+                                   class="btn btn-outline-secondary flex-grow-1">
+                                    <i class="bi bi-x-circle me-1"></i> Annuler
+                                </a>
+                                <a href="{{ path('app_warranty_index') }}"
+                                   class="btn btn-outline-secondary flex-grow-1">
+                                    <i class="bi bi-list-ul me-1"></i> Retour à la liste
+                                </a>
+                                {{ include('warranty/_delete_form.html.twig') }}
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </section>
 {% endblock %}

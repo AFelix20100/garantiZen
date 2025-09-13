@@ -1,4 +1,38 @@
-<form method="post" action="{{ path('app_warranty_delete', {'id': warranty.id}) }}" onsubmit="return confirm('Are you sure you want to delete this item?');">
-    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ warranty.id) }}">
-    <button class="btn">Delete</button>
-</form>
+<button type="button"
+        class="btn btn-danger flex-grow-1 d-flex align-items-center justify-content-center"
+        data-bs-toggle="modal"
+        data-bs-target="#deleteWarrantyModal{{ warranty.id }}">
+    <i class="bi bi-trash me-1"></i> Supprimer
+</button>
+
+<div class="modal fade" id="deleteWarrantyModal{{ warranty.id }}" tabindex="-1" aria-labelledby="deleteWarrantyLabel{{ warranty.id }}" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header bg-danger text-white">
+                <h5 class="modal-title" id="deleteWarrantyLabel{{ warranty.id }}">
+                    Confirmer la suppression
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fermer"></button>
+            </div>
+
+            <div class="modal-body">
+                Voulez-vous vraiment supprimer la garantie <strong>« {{ warranty.title }} »</strong> ?
+                <br><span class="text-muted">Cette action est irréversible.</span>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+                    Annuler
+                </button>
+
+                <form method="post" action="{{ path('app_warranty_delete', {'id': warranty.id}) }}">
+                    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ warranty.id) }}">
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-trash"></i> Supprimer
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

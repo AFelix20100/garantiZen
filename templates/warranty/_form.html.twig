@@ -1,4 +1,43 @@
 {{ form_start(form) }}
-    {{ form_widget(form) }}
-    <button class="btn">{{ button_label|default('Save') }}</button>
+<div class="mb-3">
+    {{ form_label(form.title) }}
+    {{ form_widget(form.title) }}
+    {{ form_help(form.title) }}
+    {{ form_errors(form.title) }}
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-3">
+        {{ form_label(form.category) }}
+        {{ form_widget(form.category) }}
+        {{ form_help(form.category) }}
+        {{ form_errors(form.category) }}
+    </div>
+    <div class="col-md-6 mb-3">
+        {{ form_label(form.startDate) }}
+        {{ form_widget(form.startDate) }}
+        {{ form_help(form.startDate) }}
+        {{ form_errors(form.startDate) }}
+    </div>
+</div>
+
+
+<div class="row">
+
+    <div class="col-md-3 mb-3">
+        {{ form_label(form.duration) }}
+        {{ form_widget(form.duration) }}
+        {{ form_help(form.duration) }}
+        {{ form_errors(form.duration) }}
+    </div>
+    <div class="col-md-3 mb-3">
+        {{ form_label(form.durationUnit) }}
+        {{ form_widget(form.durationUnit) }}
+        {{ form_errors(form.durationUnit) }}
+    </div>
+</div>
+
+<button class="btn btn-primary w-100 fw-semibold py-2">
+    {{ button_label|default('Enregistrer') }}
+</button>
 {{ form_end(form) }}

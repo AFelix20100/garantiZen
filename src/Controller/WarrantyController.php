@@ -26,8 +26,15 @@ final class WarrantyController extends AbstractController
     #[Route(name: 'app_warranty_index', methods: ['GET'])]
     public function index(WarrantyRepository $warrantyRepository, #[CurrentUser] $user): Response
     {
+        $total = $warrantyRepository->countGarantiesByUser($user);
+        $actives = $warrantyRepository->countActiveGarantiesByUser($user);
+        $expirees = $warrantyRepository->countExpiredGarantiesByUser($user);
+
         return $this->render('warranty/index.html.twig', [
             'warranties' => $warrantyRepository->findBy(["user" => $user]),
+            'total' => $total,
+            'actives' => $actives,
+            'expirees' => $expirees,
         ]);
     }
 

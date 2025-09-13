@@ -10,6 +10,8 @@ use InvalidArgumentException;
 class WarrantyService
 {
     /**
+     * Fonction permettant de calculer la date d'expiration d'une garantie.
+     *
      * @throws \DateMalformedIntervalStringException
      */
     public function calculateExpirationDate(DateTimeImmutable $startDate, int $duration, string $durationUnit): DateTimeImmutable
@@ -56,6 +58,20 @@ class WarrantyService
             'days' => $interval->d,
             'formatted' => sprintf('%d année(s), %d mois, %d jour(s)', $interval->y, $interval->m, $interval->d)
         ];
+    }
+
+    /**
+     * Fonction permettant de vérifier si une garantie est expirée.
+     *
+     * @param DateTimeImmutable $endDate
+     * @param string $timezone
+     * @return bool
+     * @throws \DateInvalidTimeZoneException
+     */
+    public function isWarrantyExpired(DateTimeImmutable $endDate, string $timezone = "UTC"): bool
+    {
+        $currentDate = new \DateTimeImmutable('today', new DateTimeZone($timezone));
+        return $endDate < $currentDate;
     }
 
 }
