@@ -1,311 +1,197 @@
 <!DOCTYPE html>
 <html lang="fr">
-<head>
-    <meta http-equiv="content-type" content="text/html; charset=utf-8">
-    <meta http-equiv="x-ua-compatible" content="IE=edge">
-    <meta name="author" content="AFelix-Vincent">
-    <meta name="description"
-          content="Create SAAS &amp; AI Subscription Websites with Canvas Template. Get Canvas to build powerful websites easily with the Highly Customizable &amp; Best Selling Bootstrap Template, today.">
+	<head>
+		<meta charset="UTF-8">
 
-    <!-- Font Imports -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
-          rel="stylesheet">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/core@1.4.0/dist/css/tabler.min.css"/>
+        <link rel="stylesheet" href="custom.css">
+		<title>
+			{% block title %}
+				GarantiZen | Ne perdez plus jamais vos garanties !
+			{% endblock %}
+		</title>
 
-    <!-- Core Style -->
-    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+	</head>
 
-    <!-- Font Icons -->
-    <link rel="stylesheet" href="{{ asset('css/font-icons.css') }}">
+	<body>
 
-    <!-- Plugins/Components CSS -->
-    <link rel="stylesheet" href="{{ asset('css/swiper.css') }}">
+		<div class="page">
 
-    <!-- Saas Page Module Specific Stylesheet -->
-    <link rel="stylesheet" href="{{ asset('demos/saas-2/saas-2.css') }}">
+			{# =========================
+			       HEADER / NAVBAR
+			       ========================= #}
 
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="{{ asset('css/custom.css') }}">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+			<header class="navbar navbar-expand-md d-print-none">
 
-    <title>{% block title %}GarantiZen | Ne perdez plus jamais vos garanties !{% endblock %}</title>
+				<div class="container-xl">
 
-    {% block stylesheets %}
-    {% endblock %}
+					{# Logo #}
+					<a href="{{ path('app_home') }}" class="navbar-brand navbar-brand-autodark me-3">
 
-    {% block javascripts %}
-    {% endblock %}
-</head>
-<body class="stretched">
-{% for label, messages in app.flashes %}
-    {% for message in messages %}
-        <div class="flash-{{ label }}">
-            {{ message }}
-        </div>
-    {% endfor %}
-{% endfor %}
+						<strong>GarantiZen</strong>
+					</a>
 
-<div id="wrapper">
-    <!-- Header
-    ============================================= -->
-    <header id="header">
-        <div id="header-wrap">
-            <div class="container">
-                <div class="header-row">
+					{% if app.user %}
 
-                    <!-- Logo
-                    ============================================= -->
-                    <div id="logo" class="col-lg-2 me-lg-auto">
-                        <a href="{{ path('app_home') }}" class="w-auto">
-                            <img class="logo-default"
-                                 srcset="{{ asset('demos/saas-2/images/logo.png') }}, {{ asset('demos/saas-2/images/logo@2x.png') }} 2x"
-                                 src="{{ asset('demos/saas-2/images/logo@2x.png') }}" alt="Canvas Logo">
-                            <img class="logo-dark"
-                                 srcset="{{ asset('demos/saas-2/images/logo-dark.png') }}, {{ asset('demos/saas-2/images/logo-dark@2x.png') }}2x"
-                                 src="{{ asset('demos/saas-2/images/logo-dark@2x.png') }}" alt="Canvas Logo">
-                        </a>
-                    </div>
-                    <!-- #logo end -->
+						{# Hamburger mobile #}
+						<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-menu" aria-controls="navbar-menu" aria-expanded="false" aria-label="Toggle navigation">
 
-                    {% if app.user and is_granted('ROLE_USER') %}
-                        <!-- Logged-in User -->
-                        <div class="header-misc ms-auto d-flex">
+							<span class="navbar-toggler-icon"></span>
+						</button>
 
-                            <div class="dropdown align-items-center">
-                                <a href="#" id="userDropdown"
-                                   class="button button-rounded border-contrast-500 rounded-pill d-flex align-items-center gap-2 px-4 py-2 m-0 user-dropdown-toggle"
-                                   data-bs-toggle="dropdown" aria-expanded="false" aria-label="User Menu">
-                                    <i class="bi bi-person-circle fs-5"></i>
-                                    <span>{{ app.user.firstName ?? 'Profil' }}</span>
-                                    <i class="bi bi-caret-down-fill small"></i>
-                                </a>
+						{# Menu responsive #}
+						<div
+							class="collapse navbar-collapse" id="navbar-menu">
 
-                                <ul class="dropdown-menu dropdown-menu-end mt-2 user-dropdown-menu"
-                                    aria-labelledby="userDropdown">
-                                    <li>
-                                        <a class="dropdown-item d-flex align-items-center"
-                                           href="{{ path('app_user_profile') }}">
-                                            <i class="bi bi-person-fill me-2"></i> Mon compte
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <hr class="dropdown-divider">
-                                    </li>
-                                    <li>
-                                        <a class="dropdown-item d-flex align-items-center text-danger"
-                                           href="{{ path('app_logout') }}">
-                                            <i class="fa-solid fa-arrow-right-from-bracket me-2"></i> Déconnexion
-                                        </a>
-                                    </li>
-                                </ul>
-                            </div>
+							{# Navigation #}
+							<ul class="navbar-nav">
 
-                        </div>
-                    {% endif %}
+								<li class="nav-item {{ app.request.attributes.get('_route') starts with 'app_warranty' ? 'active' : '' }}">
+									<a class="nav-link" href="{{ path('app_warranty_index') }}">
 
-                    <div class="primary-menu-trigger">
-                        <button class="cnvs-hamburger" type="button" title="Open Mobile Menu">
-                            <span class="cnvs-hamburger-box"><span class="cnvs-hamburger-inner"></span></span>
-                        </button>
-                    </div>
+										<span class="nav-link-title">
+											Garanties
+										</span>
+									</a>
+								</li>
 
-                    <!-- Primary Navigation
-                    ============================================= -->
-                    <nav class="primary-menu with-arrows">
+								<li class="nav-item {{ app.request.attributes.get('_route') starts with 'app_category' ? 'active' : '' }}">
+									<a class="nav-link" href="{{ path('app_category_index') }}">
 
-                        <ul class="one-page-menu menu-container" data-easing="easeInOutExpo" data-speed="1250"
-                            data-offset="65">
-                            <li class="menu-item">
-                                <a href="{{ path('app_home') }}" class="menu-link">
-                                    <div>Accueil</div>
-                                </a>
-                            </li>
-                            <li class="menu-item">
-                                <a href="{{ path('app_warranty_index') }}" class="menu-link">
-                                    <div>Garanties</div>
-                                </a>
-                            </li>
-                            <li class="menu-item">
-                                <a href="{{ path('app_category_index') }}" class="menu-link">
-                                    <div>Catégories</div>
-                                </a>
-                            </li>
-                            <li class="menu-item">
-                                <a href="{{ path('app_document_index') }}" class="menu-link">
-                                    <div>Documents</div>
-                                </a>
-                            </li>
-                        </ul>
+										<span class="nav-link-title">
+											Catégories
+										</span>
+									</a>
+								</li>
 
-                    </nav><!-- #primary-menu end -->
-                    {% if not app.user %}
-                        <!-- Utilisateur non connecté -->
-                        <div class="header-misc ms-auto d-flex gap-3">
-                            <a href="{{ path('app_login') }}"
-                               class="button button-border button-rounded border-contrast-500">
-                                <i class="fa-solid fa-right-to-bracket me-2"></i>Se connecter
-                            </a>
-                            <a href="{{ path('app_register') }}" class="button button-rounded button-dark">
-                                <i class="fa-solid fa-user-plus me-2"></i>S'inscrire
-                            </a>
-                        </div>
-                    {% endif %}
-                </div>
-            </div>
-        </div>
-        <div class="header-wrap-clone"></div>
-    </header>
-    <!-- #header end -->
-    {% block body %}{% endblock %}
-    <!-- Footer
-    ============================================= -->
-    <footer id="footer" class="bg-white border-0">
-        <div class="container">
+								<li class="nav-item {{ app.request.attributes.get('_route') starts with 'app_document' ? 'active' : '' }}">
+									<a class="nav-link" href="{{ path('app_document_index') }}">
 
-            <!-- Footer Widgets
-            ============================================= -->
-            <div class="footer-widgets-wrap">
-                <div class="row gx-4 gy-5">
+										<span class="nav-link-title">
+											Documents
+										</span>
+									</a>
+								</li>
 
-                    <div class="col-lg-3 col-6">
+							</ul>
 
-                        <div class="widget widget_links widget-li-noicon">
+							{# User menu #}
+							<div class="navbar-nav flex-row order-md-last ms-auto">
 
-                            <h4 class="fw-bolder text-contrast-1000 text-smaller text-uppercase mb-4">Informations</h4>
+								<div class="nav-item dropdown">
 
-                            <ul>
-                                <li><a href="#">Mentions légales</a></li>
-                                <li><a href="#">Politique de confidentialité</a></li>
-                                <li><a href="#">Conditions générales d'utilisation (CGU)</a></li>
-                                <li><a href="#">FAQ</a></li>
-                                <li><a href="#">À propos</a></li>
-                                <li><a href="#">Contactez-nous</a></li>
-                            </ul>
+									<a href="#" class="nav-link d-flex lh-1 text-reset gap-2 align-items-center" data-bs-toggle="dropdown">
 
-                        </div>
+										<span class="avatar avatar-sm">
 
-                    </div>
+											{{ app.user.firstName is not null
+                                        ? app.user.firstName|first|upper
+                                        : app.user.email|first|upper }}
 
-                    <div class="col-lg-3 col-6">
+										</span>
 
-                        <div class="widget widget_links widget-li-noicon">
+										<div class="d-none d-xl-block">
 
-                            <h4 class="fw-bolder text-contrast-1000 text-smaller text-uppercase mb-4">Pages</h4>
+											<div>
+												{{ app.user.firstName ?? app.user.email }}
+											</div>
 
-                            <ul>
-                                <li><a href="#">Accueil</a></li>
-                                <li><a href="#">Garanties</a></li>
-                                <li><a href="#">Catégories</a></li>
-                                <li><a href="#">Documents</a></li>
-                                <li><a href="#">Mon compte</a></li>
-                            </ul>
+										</div>
 
-                        </div>
+									</a>
 
-                    </div>
+									<div class="dropdown-menu dropdown-menu-end dropdown-menu-arrow">
+
+										<a href="{{ path('app_user_profile') }}" class="dropdown-item">
+
+											Mon compte
+										</a>
+
+										<div class="dropdown-divider"></div>
+
+										<a href="{{ path('app_logout') }}" class="dropdown-item text-danger">
+
+											Déconnexion
+										</a>
+
+									</div>
+
+								</div>
+
+							</div>
+
+						</div>
+
+					{% else %}
+
+						{# Visiteur #}
+						<div class="navbar-nav flex-row order-md-last ms-auto gap-2">
+
+							<a href="{{ path('app_login') }}" class="btn btn-outline-secondary">
+
+								Se connecter
+							</a>
+
+							<a href="{{ path('app_register') }}" class="btn btn-primary">
+
+								S'inscrire
+							</a>
+
+						</div>
+
+					{% endif %}
+
+				</div>
+
+			</header>
+
+			{# =========================
+			       MAIN CONTENT
+			       ========================= #}
+
+			<div class="page-wrapper">
+
+				<div class="page-body">
 
 
-                    <div class="col-lg-3 col-6">
+					{# Flash messages #}
+					{% for label, messages in app.flashes %}
+						{% for message in messages %}
 
-                        <div class="widget">
+							<div class="alert alert-{{ label }} alert-dismissible fade show" role="alert">
 
-                            <h4 class="fw-bolder text-contrast-1000 text-smaller text-uppercase mb-4">Besoin d'aide
-                                ?</h4>
+								{{ message }}
 
-                            <ul class="list-unstyled">
-                                <li class="mb-3"><a class="text-dark" href="#"><i
-                                                class="me-3 color bi-envelope-fill"></i>no-reply@garantizen.fr</a></li>
-                            </ul>
+								<button type="button" class="btn-close" data-bs-dismiss="alert"></button>
 
-                        </div>
+							</div>
 
-                    </div>
+						{% endfor %}
+					{% endfor %}
 
-                </div>
-            </div><!-- .footer-widgets-wrap end -->
-        </div>
+					{# Contenu page #}
+					{% block body %}{% endblock %}
 
-        <!-- Copyrights
-        ============================================= -->
-        <div id="copyrights" class="bg-transparent border-top op-08">
-            <div class="container text-center">
+				</div>
 
-                Copyrights &copy; 2025 ARTHUR Félix-Vincent
-                <!-- <div class="copyright-links"><a href="https://1.envato.market/c/1309643/480739/4415?u=http%3A%2F%2Fthemeforest.net%2Fuser%2Fsemicolonweb%2Fportfolio" target="_blank">Portfolio</a> / <a href="http://support.semicolonweb.com" target="_blank">Support</a></div> -->
+			</div>
 
-            </div>
-        </div>
-    </footer><!-- #footer end -->
-</div>
-<!-- Go To Top
-============================================= -->
-<div id="gotoTop" class="uil uil-angle-up rounded-circle bg-color h-bg-dark"></div>
-<!-- JavaScripts
-============================================= -->
-<script src="{{ asset('js/plugins.min.js') }}"></script>
-<script src="{{ asset('js/functions.bundle.js') }}"></script>
+		</div>
 
-<script>
-    window.addEventListener('load', function () {
-        var swiperParent = new Swiper('.swiper-testimonial', {
-            slidesPerView: 3,
-            spaceBetween: 30,
-            navigation: {
-                prevEl: '.slider-arrow-left',
-                nextEl: '.slider-arrow-right'
-            },
-            pagination: {
-                el: ".swiper-pagination",
-                clickable: true,
-            },
-            breakpoints: {
-                1: {
-                    slidesPerView: 1
-                },
-                576: {
-                    slidesPerView: 1
-                },
-                768: {
-                    slidesPerView: 2
-                },
-                1200: {
-                    slidesPerView: 3
-                }
-            }
-        });
+		{# ============ FOOTER ============ #}
+		<footer class="footer footer-transparent d-print-none">
+			<div class="container-xl">
+				<div class="row text-center">
+					<div class="col-12 py-3">
+						<small class="text-secondary">&copy;
+							{{ "now"|date("Y") }}
+							GarantiZen — Félix-Vincent ARTHUR. Tous droits réservés.</small>
+					</div>
+				</div>
+			</div>
+		</footer>
+		<script src="https://cdn.jsdelivr.net/npm/@tabler/core@1.4.0/dist/js/tabler.min.js"></script>
 
-        var SwiperTabsContainer = new Swiper('.swiper-tab-container', {
-            loop: true,
-            slidesPerView: 1,
-            autoHeight: true,
-            autoplay: {
-                delay: 5000,
-                disableOnInteraction: false,
-                autoplayDisableOnInteraction: false
-            },
-            effect: 'fade',
-            fadeEffect: {
-                crossFade: true
-            },
-            longSwipes: true,
-            autoplayDisableOnInteraction: true,
-            on: {
-                activeIndexChange: function (swiper) {
-                    var index = swiper.realIndex;
-                    jQuery('.swiper-tab-link').removeClass('active');
-                    jQuery('.swiper-tab-link').eq(index).addClass('active');
-                }
-            }
-        });
-
-        jQuery('.swiper-tab-link').on('click', function () {
-            var index = jQuery(this).index();
-            SwiperTabsContainer.slideToLoop(index);
-            jQuery('.swiper-tab-link').removeClass('active');
-            jQuery(this).addClass('active');
-        });
-    });
-</script>
-</body>
+	</body>
 </html>

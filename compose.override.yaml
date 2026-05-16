@@ -34,7 +34,7 @@ services:
       MYSQL_USER: symfony
       MYSQL_PASSWORD: symfony
     volumes:
-      - db_data:/var/lib/mysql
+      - ./db_data:/var/lib/mysql
     ports:
       - "3330:3306"
 

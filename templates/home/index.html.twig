@@ -3,287 +3,299 @@
 {% block title %}GarantiZen : Ne perdez plus jamais une facture ou une garantie !{% endblock %}
 
 {% block body %}
-    <!-- Slider
-            ============================================= -->
-    <div id="slider" class="slider-element min-vh-0">
 
-        <div class="container">
-            <div class="row justify-content-between align-items-center align-items-xl-end">
-
-                <div class="col-lg-6 col-xxl-5 py-5 py-lg-6 my-lg-5 text-center text-lg-start">
-                    <h1 class="display-4 fw-bolder ls-n-1">Simplifiez la gestion de vos garanties avec <span class="gradient-text gradient-color">GarantiZen</span></h1>
-                    <p class="lead fw-normal mb-2">Ne perdez plus jamais une facture ou une garantie !</p>
-                    <p class="lead fw-normal mb-5"> Notre application vous aide à stocker, organiser et retrouver facilement toutes vos garanties en quelques clics.</p>
-
-                    <a href="{{ path('app_register') }}"
-                       class="button button-large px-lg-5 py-lg-3 rounded-pill m-0 mb-4"
-                       {% if app.user %}style="display: none;"{% endif %}>
-                        <i class="fa-solid fa-user"></i>Créer un compte
+{# ============ HERO ============ #}
+<div class="container-xl py-6">
+    <div class="row align-items-center g-5">
+        <div class="col-lg-6 text-center text-lg-start">
+            <div class="mb-3">
+                <span class="badge bg-blue-lt text-blue px-3 py-2">✨ Gestion de garanties simplifiée</span>
+            </div>
+            <h1 class="display-4 fw-bold mb-3">
+                Simplifiez la gestion de vos garanties avec
+                <span class="text-primary">GarantiZen</span>
+            </h1>
+            <p class="lead text-secondary mb-4">
+                Ne perdez plus jamais une facture ou une garantie. Stockez, organisez et retrouvez facilement tous vos documents en quelques clics.
+            </p>
+            <div class="d-flex gap-3 justify-content-center justify-content-lg-start">
+                {% if app.user %}
+                    <a href="{{ path('app_warranty_index') }}" class="btn btn-primary btn-lg">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon me-1">
+                            <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+                            <path d="M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v0a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2z"/>
+                        </svg>
+                        Mes garanties
                     </a>
-
-                    <a href="{{ path('app_warranty_index') }}"
-                       class="button button-large px-lg-5 py-lg-3 button-dark button-border button-black border-contrast-500 rounded-pill ms-1 mb-4"
-                       {% if not app.user %}style="display: none;"{% endif %}>
-                        <i class="fa-solid fa-star"></i>Découvrir
+                {% else %}
+                    <a href="{{ path('app_register') }}" class="btn btn-primary btn-lg">
+                        Créer un compte gratuitement
                     </a>
-                </div>
-
-                <div class="col-lg-6 col-xxl-7">
-                    <img src="demos/saas-2/images/svg/document2.svg" alt="..">
-                </div>
-
+                    <a href="{{ path('app_login') }}" class="btn btn-outline-secondary btn-lg">
+                        Se connecter
+                    </a>
+                {% endif %}
             </div>
         </div>
-
-    </div><!-- #slider end -->
-
-    <!-- Content
-    ============================================= -->
-    <section id="content">
-        <div class="content-wrap py-0">
-
-            <div id="section-services" class="page-section py-5 py-lg-6">
-
-                <div class="container">
-                    <div class="row justify-content-between align-items-center">
-                        <div class="col-md-5">
-                            <ul class="swiper-links-container list-unstyled">
-                                <li class="swiper-tab-link active">
-                                    <h3 class="swiper-tab-title">Ajout rapide de garanties</h3>
-                                    <p class="swiper-tab-content">Téléchargez vos factures et documents de garantie en un clic.</p>
-                                    <div class="swiper-pagination-progress">
-                                        <span class="swiper-pagination-bar"></span><span class="swiper-pagination-bar-active"></span>
-                                    </div>
-                                </li>
-                                <li class="swiper-tab-link">
-                                    <h3 class="swiper-tab-title">Stockage sécurisé des documents</h3>
-                                    <p class="swiper-tab-content">Vos fichiers sont protégés et accessibles uniquement par vous.</p>
-                                    <div class="swiper-pagination-progress">
-                                        <span class="swiper-pagination-bar"></span><span class="swiper-pagination-bar-active"></span>
-                                    </div>
-                                </li>
-                                <li class="swiper-tab-link">
-                                    <h3 class="swiper-tab-title">Organisation simplifiée</h3>
-                                    <p class="swiper-tab-content">Classez vos garanties par catégorie (électronique, électroménager, voiture, etc.)</p>
-                                    <div class="swiper-pagination-progress">
-                                        <span class="swiper-pagination-bar"></span><span class="swiper-pagination-bar-active"></span>
-                                    </div>
-                                </li>
-                            </ul>
-                            <!-- <div class="swiper-pagination swiper-tab-pagination"></div> -->
-                        </div>
-                        <div class="col-md-6">
-                            <div id="swiper-tab" class="swiper_wrapper h-auto">
-                                <div class="swiper swiper-tab-container">
-                                    <div class="swiper-wrapper">
-                                        <div class="swiper-slide">
-                                            <img src="demos/saas-2/images/svg/feat1.svg" alt=".." class="w-100 rounded-xxl">
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <img src="demos/saas-2/images/svg/feat2.svg" alt=".." class="w-100 rounded-xxl bg-success bg-opacity-10">
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <img src="demos/saas-2/images/svg/feat3.svg" alt=".." class="w-100 rounded-xxl">
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+        <div class="col-lg-6">
+            <div class="row g-3">
+                <div class="col-6">
+                    <div class="card bg-primary text-white">
+                        <div class="card-body">
+                            <div class="h1 mb-1">📋</div>
+                            <div class="fw-bold">Garanties centralisées</div>
+                            <div class="text-white-50 small">Tous vos documents au même endroit</div>
                         </div>
                     </div>
-
-                    <div class="clear"></div>
-
-                    <div class="row justify-content-center mt-lg-6 mt-5">
-                        <div class="col-lg-8 text-center">
-                            <h3 class="display-4 fw-bolder mb-3 ls-n-2">Pourquoi nous <span class="gradient-text gradient-color font-secondary px-1 ls-1">choisir</span> ?</h3>
-                            <p class="lead mb-5 mb-lg-6">Ne perdez plus vos garanties ! Stockez, organisez et accédez à vos documents en toute sécurité, où que vous soyez.</p>
-                        </div>
-                        <div class="w-100"></div>
-                        <div class="col-lg-12">
-                            <!-- Section Featured Boxes
-                            ============================================= -->
-                            <div class="row align-items-stretch g-4">
-
-                                <div class="col-xl-6">
-                                    <div class="d-flex p-5 position-relative bg-contrast-200 flex-column h-100 overflow-hidden" style="border-radius: 20px;">
-                                        <div>
-                                            <span class="badge rounded-pill text-bg-light px-3 py-2 mb-2 fw-normal">Fonctionnalité</span>
-                                        </div>
-                                        <h3 class="fs-2 mb-3 fw-bolder">Recherche rapide</h3>
-                                        <!-- <i class="fa-solid fa-coins"></i> -->
-                                        <p class="op-09 mb-5">Trouvez rapidement une garantie grâce à un moteur de recherche performant.</p>
-                                        <div>
-                                            <!-- <a href="#" class="button button-large button-border button-dark button-black rounded-pill m-0">More Flexible</a> -->
-                                        </div>
-                                        <img class="d-none d-md-block" width="150" height="200" style="position: absolute; right: -5px; bottom: -40px; rotate: 360deg;  z-index: auto;" src="demos/saas-2/images/svg/search.svg" alt="">
-
-                                    </div>
-                                </div>
-
-                                <div class="col-xl-6">
-                                    <div class="d-flex p-5 position-relative bg-contrast-200 flex-column h-100 overflow-hidden" style="border-radius: 20px;">
-                                        <div>
-                                            <span class="badge rounded-pill text-bg-light px-3 py-2 mb-2 fw-normal">Fonctionnalité</span>
-                                        </div>
-                                        <h3 class="fs-2 mb-3 fw-bolder">Rappels automatiques</h3>
-                                        <!-- <i class="fa-solid fa-coins"></i> -->
-                                        <p class="op-09 mb-5">Recevez des notifications avant l’expiration de vos garanties pour ne jamais être pris au dépourvu.</p>
-                                        <div>
-                                            <!-- <a href="#" class="button button-large button-border button-dark button-black rounded-pill m-0">More Flexible</a> -->
-                                        </div>
-                                        <svg viewBox="0 0 300 300" width="280" height="280" style="position: absolute; right: -50px; bottom: -30px; rotate: 180deg;  z-index: auto;"><path fill="var(--cnvs-themecolor)" d="M39.63 250.49a5.021 5.021 0 01-4.2-2.27c-.87-.97-3.87-4-6.38-6.48a4.996 4.996 0 01.04-7.16c1.25-1.2 1.85-1.27 5.74-1.69 5.56-.6 9.64-1.09 12.64-1.49-4-4.13-9.48-9.72-14.58-14.91a5.038 5.038 0 01-1.44-3.56c.01-1.33.56-2.6 1.51-3.53 1.6-1.56 2.77-1.48 6.24-1.26 6.72.44 11.73.74 15.46.93-2.61-2.46-5.58-5.17-8.13-7.5-16.92-15.45-19.48-18.31-19.53-21.89-.02-1.52.56-2.92 1.63-3.96a5.01 5.01 0 015.68-.89c7.02 3.45 14.38 6.98 21.13 10.15l-.49-.46c-23.38-22.05-23.47-25.59-23.54-28.18-.04-1.69.58-3.25 1.75-4.38 2.74-2.64 5.93-.94 7.85.08 1.21.64 2.91 1.6 5.19 2.92 4.22 2.43 9.96 5.84 16.04 9.45 3.53 2.1 7.74 4.59 12.03 7.11-13.33-13.73-30.68-31.31-43.52-44.22a4.997 4.997 0 01-.21-6.83 5.001 5.001 0 016.8-.67c11.74 9 24.14 18.2 35.38 26.24-32.52-30.67-39.25-39.9-39.32-45.14-.02-1.76.63-3.37 1.84-4.54 3.01-2.9 6-.81 8.64 1.04 1.46 1.02 3.57 2.52 6.16 4.37 5.15 3.68 12.24 8.78 20.05 14.4 2.28 1.64 4.68 3.37 7.17 5.15-39.64-38.93-44.33-45.64-44.33-49.78 0-1.52.59-2.92 1.65-3.95 3.17-3.06 6.58-.64 9.33 1.3 1.74 1.23 4.2 3.06 7.52 5.59 6.17 4.71 14.7 11.38 23.73 18.43 9.9 7.74 22.88 17.89 34.51 26.76-16.97-17.33-39.44-39.18-53.23-52.59-7.36-7.16-13.72-13.34-18.28-17.85-8.08-7.99-8.74-8.65-8.74-11.14 0-1.35.56-2.67 1.53-3.61 5.19-5 13.45.26 28.9 13.17 11.66 9.74 26.47 23.41 40.79 36.63 10.79 9.96 23.75 21.93 34.28 31-1.36-1.37-2.84-2.85-4.46-4.43-11.26-11.03-25.41-23.86-39.09-36.26-36.15-32.77-42.06-38.9-42.13-43.68-.02-1.57.57-3.03 1.68-4.1a5.005 5.005 0 016.55-.35l44.46 34.67c-.12-.12-.23-.24-.35-.35-28.56-28.93-28.56-31.5-28.55-34.23 0-1.5.58-2.89 1.64-3.91a4.991 4.991 0 016.45-.42l44.19 32.69C105 34.54 103.87 32.16 103.88 29.37c0-1.43.57-2.76 1.59-3.74 3.3-3.19 7.35-.62 11.27 1.87 2.84 1.8 6.73 4.47 11.9 8.15 9.02 6.43 20.34 14.83 31.41 23.06-5.9-5.62-11.38-10.75-14.99-14.12q-13.44-12.57-13.46-15.05c-.01-1.37.54-2.7 1.53-3.65a5.001 5.001 0 016.23-.58c12.54 8.29 25.86 16.95 37.28 24.24-.84-.82-1.63-1.61-2.38-2.34q-13.62-13.4-13.61-15.82c0-1.35.56-2.65 1.53-3.58 3.32-3.21 7.52-1.66 20.23 5.34 2.62 1.45 5.43 3.04 8.32 4.71-6.25-6.76-6.26-8.14-6.27-9.79 0-1.47.56-2.83 1.6-3.83 2.72-2.62 6.4-1.82 13.63.96 3.31 1.28 7.52 3.07 12.57 5.36-1.56-1.84-1.88-2.88-1.89-4.3-.01-1.4.56-2.77 1.56-3.73 2.43-2.34 4.69-1.93 19.39.78 5.57 1.03 13.97 2.58 15.84 2.48-.01 0-1.26.08-2.42 1.21l2.7 2.86c2.12-2 1.91-5.17.38-6.86.22.25 1.27 1.31 1.96 2.01 2.74 2.78 3.48 3.52 3.45 5.66-.02 1.33-.57 2.6-1.53 3.53-2.5 2.42-4.86 2.15-22.17-1.04a4.57 4.57 0 01-.36-.07c10.43 9.75 11.94 11.39 11.97 14.29.01 1.41-.56 2.78-1.57 3.76a5.003 5.003 0 01-5.72.87c-9.56-4.82-20.2-9.9-28.65-13.64 4.32 4.3 10.29 10.09 18.56 17.89 3.07 2.9 3.71 3.5 3.72 5.66 0 1.36-.55 2.67-1.53 3.62-2.95 2.85-5.9 1.16-11.25-1.91-3.16-1.81-7.35-4.31-12.2-7.21-3.29-1.96-7.4-4.42-11.68-6.93 19.08 18.94 19.07 19.81 19.06 22.4 0 1.4-.56 2.7-1.56 3.67-3.32 3.21-6.58 1.23-17.4-5.3-3.44-2.08-7.65-4.69-12.57-7.79 17.3 16.99 21.07 22.46 21.1 26.16.01 1.6-.59 3.07-1.71 4.15-3.12 3.02-6.66.7-9.5-1.17-1.89-1.24-4.54-3.09-8.09-5.65-6.55-4.72-15.27-11.2-24.49-18.06-3.77-2.8-7.96-5.92-12.25-9.09 4.41 4.36 8.7 8.57 12.38 12.19q25.12 24.67 25.11 27.53c0 1.35-.57 2.67-1.54 3.61a4.991 4.991 0 01-6.45.42l-59.22-43.82c15.07 15.12 31.89 31.46 41.15 40.46 4.62 4.49 8.5 8.26 11.23 10.94 5.35 5.26 5.79 5.69 5.79 7.95 0 1.35-.55 2.65-1.53 3.59a5.005 5.005 0 01-6.55.35l-39.43-30.75c29.26 27.38 35.27 35.53 35.36 41.21.03 1.9-.67 3.65-1.97 4.9-4.83 4.66-12.03.06-26.37-12.02-4.43-3.73-9.33-8.05-14.56-12.75 25.49 26.09 25.49 28.81 25.48 31.43 0 1.52-.59 2.93-1.66 3.96-3.56 3.44-8.06.44-13.28-3.04-3.83-2.55-9.04-6.31-15.95-11.48-10.19-7.64-22.52-17.21-34.26-26.38 11.6 11.5 23.54 23.06 31.24 30.51 5.64 5.46 10.51 10.18 13.97 13.58 6.32 6.21 6.98 6.86 6.98 9.25 0 1.35-.56 2.67-1.53 3.61-2.93 2.83-6.18.75-7.74-.25-1-.63-2.37-1.56-4.21-2.82-3.25-2.23-7.79-5.41-13.89-9.74-10.86-7.71-24.53-17.54-36.73-26.32.54.53 1.09 1.07 1.65 1.63 12.67 12.42 27.38 25.87 37.11 34.77q12.02 11 12.05 13.39c.02 1.38-.54 2.71-1.53 3.67-3.72 3.59-9.17 1.2-19.98-5.5-3.79-2.35-8.32-5.33-13.54-8.9 22.56 23.15 22.56 23.83 22.54 26.23a5.046 5.046 0 01-1.54 3.58c-3.32 3.21-6.7 1.29-19.25-5.85-7.31-4.15-16.66-9.7-25-14.64 7.67 7.4 17.02 15.94 25.8 23.59 1.06.92 1.68 2.24 1.71 3.64s-.52 2.75-1.52 3.73c-3.35 3.24-8.32 1.04-28.6-8.43 13.89 12.72 15.71 14.88 15.75 18.05.02 1.46-.56 2.88-1.6 3.88-1.69 1.63-2.16 2.08-20.09 1.01l1.29 1.32q11.86 12.16 11.83 14.49a5.044 5.044 0 01-1.53 3.54c-1.35 1.31-2.11 2.04-17.48 3.85 1.24 1.52 1.37 2.25 1.36 3.51 0 1.35-.56 2.64-1.53 3.58s-2.22 1.41-3.47 1.41zm-4.84-3.73c.08.33.2.64.35.94-.15-.3-.26-.62-.35-.94z"></path></svg>
-                                    </div>
-                                </div>
-
-                                <div class="col-xl-6">
-                                    <div class="d-flex p-5 position-relative bg-contrast-200 flex-column h-100 overflow-hidden" style="border-radius: 20px;">
-                                        <div class="position-relative z-1">
-                                            <div>
-                                                <span class="badge rounded-pill text-bg-light px-3 py-2 mb-2 fw-normal">Fonctionnalité</span>
-                                            </div>
-                                            <h3 class="fs-2 mb-3 fw-bolder">Accès partout, tout le temps</h3>
-                                            <!-- <i class="fa-solid fa-coins"></i> -->
-                                            <p class="op-09 mb-5">Consultez vos garanties depuis votre ordinateur, tablette ou smartphone, où que vous soyez.</p>
-                                            <div>
-                                                <!-- <a href="#" class="button button-large button-border button-dark button-black rounded-pill m-0">Customize Now</a> -->
-                                            </div>
-                                        </div>
-                                        <img class="d-none d-md-block" width="300" height="300" style="position: absolute; right: -50px; bottom: -40px; rotate: 360deg;  z-index: auto;" src="demos/saas-2/images/svg/devices.svg" alt="">
-                                    </div>
-                                </div>
-
-                                <div class="col-xl-6">
-                                    <div class="card rounded-xxl bg-contrast-200 border-0">
-                                        <div class="card-body p-5">
-                                            <div class="row align-items-center">
-                                                <div class="col-md-6">
-                                                    <div>
-                                                        <span class="badge rounded-pill text-bg-light px-3 py-2 mb-3 fw-normal">Notre histoire</span>
-                                                    </div>
-                                                    <h3 class="display-5 fw-bolder ls-n-2">Un projet personnel</h3>
-                                                    <p>Ce projet, créé après mes études, est le fruit de ma passion pour l'innovation et mon désir d'offrir un produit de qualité pour simplifier la gestion de vos garanties</p>
-                                                    <a href="#" class="button button-large button-border h-bg-black button-dark button-black rounded-pill m-0">Voir plus</a>
-                                                </div>
-                                                <div class="col-md-6">
-                                                    <img src="demos/saas-2/images/svg/group.svg" alt="Image">
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                            </div>
-                        </div>
-                    </div>
-
                 </div>
-            </div>
-
-            <div id="section-faqs" class="page-section my-5">
-                <div class="container">
-                    <div class="row justify-content-between position-relative">
-                        <div class="col-lg-5">
-                            <h3 class="display-3 ls-n-3 fw-bolder mb-3">
-                                <span class="gradient-text gradient-color ls-0">Questions</span> fréquentes</h3>
-                            <p class="lead op-08 mb-5">Vous avez d'autres questions ? Nous sommes là pour vous aider à tirer le meilleur parti de votre expérience avec notre application.</p>
-                            <img src="demos/saas-2/images/svg/faqs.svg" alt="...">
+                <div class="col-6">
+                    <div class="card bg-green text-white">
+                        <div class="card-body">
+                            <div class="h1 mb-1">🔔</div>
+                            <div class="fw-bold">Rappels automatiques</div>
+                            <div class="text-white-50 small">Avant chaque expiration</div>
                         </div>
-                        <div class="col-lg-6 bg-contrast-0 p-5 rounded-xxl">
-                            <div class="toggle">
-                                <div class="toggle-header">
-                                    <div class="toggle-title">
-                                        Comment puis-je ajouter une garantie ?
-                                    </div>
-                                    <div class="toggle-icon">
-                                        <i class="toggle-closed fa-solid fa-plus"></i>
-                                    </div>
-                                </div>
-                                <div class="toggle-content">
-                                    Il vous suffit de vous connecter à votre compte, puis de cliquer sur le bouton "Ajouter une garantie". Téléchargez votre facture ou tout autre document lié à la garantie, et vous pourrez rapidement organiser et gérer vos informations.
-                                </div>
-                            </div>
-
-                            <div class="line border-contrast-300 my-4"></div>
-
-                            <div class="toggle">
-                                <div class="toggle-header">
-                                    <div class="toggle-title">
-                                        Comment mes documents sont-ils protégés ?
-                                    </div>
-                                    <div class="toggle-icon">
-                                        <i class="toggle-closed fa-solid fa-plus"></i>
-                                    </div>
-                                </div>
-                                <div class="toggle-content">
-                                    Tous vos documents sont stockés de manière sécurisée dans un environnement protégé. Ils sont accessibles uniquement par vous, grâce à une authentification renforcée et un cryptage des données.
-                                </div>
-                            </div>
-                            <div class="line border-contrast-300 my-4"></div>
-                            <div class="toggle">
-                                <div class="toggle-header">
-                                    <div class="toggle-title">
-                                        Est-ce que je peux recevoir des rappels pour mes garanties ?
-                                    </div>
-                                    <div class="toggle-icon">
-                                        <i class="toggle-closed fa-solid fa-plus"></i>
-                                    </div>
-                                </div>
-                                <div class="toggle-content">
-                                    Oui, notre système de rappels automatiques vous avertira avant l'expiration de vos garanties, afin que vous ne passiez pas à côté d'une période de couverture importante.
-                                </div>
-                            </div>
-                            <div class="line border-contrast-300 my-4"></div>
-                            <div class="toggle">
-                                <div class="toggle-header">
-                                    <div class="toggle-title">
-                                        Puis-je accéder à mes garanties depuis mon téléphone ?
-                                    </div>
-                                    <div class="toggle-icon">
-                                        <i class="toggle-closed fa-solid fa-plus"></i>
-                                    </div>
-                                </div>
-                                <div class="toggle-content">
-                                    Absolument ! Vous pouvez accéder à vos garanties et documents depuis n'importe quel appareil, que ce soit votre téléphone, tablette ou ordinateur, à tout moment et où que vous soyez.
-                                </div>
-                            </div>
-                            <div class="line border-contrast-300 my-4"></div>
-                            <div class="toggle">
-                                <div class="toggle-header">
-                                    <div class="toggle-title">
-                                        Est-ce que le service est payant ?
-                                    </div>
-                                    <div class="toggle-icon">
-                                        <i class="toggle-closed fa-solid fa-plus"></i>
-                                    </div>
-                                </div>
-                                <div class="toggle-content">
-                                    Non, notre service est entièrement gratuit. Vous pouvez gérer vos garanties sans frais supplémentaires, sans abonnement caché ou limite de stockage.
-                                </div>
-                            </div>
-                            <div class="line border-contrast-300 my-4"></div>
-                            <div class="toggle">
-                                <div class="toggle-header">
-                                    <div class="toggle-title">
-                                        Comment puis-je modifier ou supprimer un document ?
-                                    </div>
-                                    <div class="toggle-icon">
-                                        <i class="toggle-closed fa-solid fa-plus"></i>
-                                    </div>
-                                </div>
-                                <div class="toggle-content">
-                                    Pour modifier ou supprimer un document, allez dans la section "Mes garanties", sélectionnez le document concerné, puis choisissez l'option "Modifier" ou "Supprimer" en fonction de ce que vous souhaitez faire.
-                                </div>
-                            </div>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="card bg-azure text-white">
+                        <div class="card-body">
+                            <div class="h1 mb-1">🔒</div>
+                            <div class="fw-bold">Sécurisé</div>
+                            <div class="text-white-50 small">Vos documents protégés</div>
                         </div>
-                        <div class="position-absolute z-n1 op-01" style="width: 300px; right: -130px; top: -105px;">
-                            <svg viewBox="0 0 300 300"><path fill="var(--cnvs-themecolor)" d="M258.14 155.61c-1.04-4.14-3-7.76-5.55-10.95.14-.92.15-1.9-.02-2.95-.69-4.36-3.82-7.65-7.41-10.17-.64-3.53-2.96-7.04-5.76-9.95 1.76-5.16.23-11.45-2.98-16.45 1.33-.88 2.58-1.89 3.73-3.05 1.23-1.24 1.08-3.05 0-4.32-4.96-5.81-10.88-10.95-17.42-15.27-1.24-7.16-12.07-10.42-17.75-12.43-.63-.22-1.27-.43-1.9-.65-14.3-8.79-33.13-13.87-48.43-6.68-2.95-.55-5.93-.91-8.92-1.07-8.75-.48-21.66 1.27-23.14 12.05-.02.13-.02.26-.04.4-3.47.17-6.93.58-10.29 1.29-4.27-.01-8.55.24-12.79.77-5.49.68-11.2 1.59-16.43 3.62-4.65.85-9.13 2.54-11.85 6.32-1.55 2.16-2.17 4.45-2.13 6.75-.64 2.18-.77 4.53-.21 7 1.16 5.1 4.83 8.97 9.07 12.02l-2 .3c-4.95.79-10.43 2.39-11.47 8.05 0 .04-.01.08-.02.13-6.01 1.45-11.81 3.84-16.28 7.75-1.42 1.25-2.53 2.59-3.37 4.01-2.39 2.5-3.8 5.76-3.38 9.9.17 1.72.62 3.32 1.29 4.82-2.09 3.33-1.62 6.68.18 9.8-.76 2.33-.48 4.89 1.27 7.21 3.14 4.17 9.4 6.49 14.04 8.49.8.34 1.6.67 2.41 1 6.52 8.2 16.94 14.17 26.4 18.07 8.1 3.34 17.86 6.07 26.98 5.7.7.19 1.39.36 2.1.52 4.4 1.26 8.89 2.19 13.43 2.79 8.84 1.16 21.45 2.52 28.42-4.53 1.29-1.3 2.13-2.68 2.61-4.1 8.47-.37 17.98-1.84 23.8-8.26 1.64-1.8 2.73-3.74 3.38-5.72 1.73-.05 3.48-.13 5.26-.24 1.12.02 2.25.03 3.37.02 8.01 2.93 16.39 4.89 24.89 5.6 8.45.71 20.01-1.68 21.18-11.84.38-3.31-.49-6.53-2.08-9.55 5.26-.57 10.49-1.38 15.68-2.43 1.64-.33 2.51-2.24 2.13-3.76zm-99.18 25.53c-.72-1.38-1.59-2.74-2.53-4.03 1.06-.15 2.15-.33 3.24-.54.44 1.78.12 3.29-.72 4.57zm75.31-63.91c-.26-.18-.53-.36-.79-.52-.17-.23-.34-.45-.51-.68a25.45 25.45 0 00-1.24-3.04c-.16-.33-.32-.65-.49-.97.19-1.19.28-2.4.28-3.63 1.86 2.69 2.99 5.67 2.74 8.84zM50.16 156.52c.21-.16.43-.3.66-.44 2.14 1.55 4.47 2.91 6.78 4.1-.2.58-.36 1.18-.47 1.79-2.19-1.46-4.96-3.32-6.97-5.45zm-.94-19.71c.14-.38.31-.74.49-1.09 1.57-1.5 3.74-2.48 5.76-3.1.15-.05.3-.08.45-.12-2.03 2.11-3.06 4.85-2.49 7.58-1.57.42-3.13.95-4.61 1.63-.33-1.55-.25-3.19.39-4.9zm32.74-36.15c.27 1.61.82 3.19 1.59 4.68-.73-.59-1.45-1.2-2.16-1.84-.03-1.01.18-1.96.56-2.85zm40.99 77.99c.57.77 1.12 1.59 1.55 2.44-3.07-.98-6.09-2.11-9.04-3.36.37.04.74.1 1.11.14 2.06.23 4.12.4 6.19.54.06.08.13.16.19.24zm.4 9.79c-.25.18-.51.35-.77.5-9.2-.9-18.24-3.58-26.41-7.9-.26-.25-.52-.51-.77-.77.73 0 1.45-.04 2.18-.08 2.55-.02 5.11-.15 7.65-.41 4.9 2.61 10.18 4.6 15.13 6.29 1.36.47 2.74.9 4.12 1.32-.3.36-.66.71-1.11 1.04zm-60.19-22.68c-.33-1.08-.37-2.09-.18-3.02l.48.21c1.25.54 2.5 1.05 3.77 1.54 2.01.89 4.04 1.72 6.06 2.5.45 1.38 1.06 2.71 1.79 3.98-1.53-.5-3.04-1.04-4.53-1.64-2.53-1.02-5-2.22-7.39-3.57zm28.61 7.41c1.19.32 2.39.64 3.58.93-.56-.01-1.04-.02-1.42-.03-.69-.02-1.39-.04-2.08-.07-.05-.28-.07-.56-.08-.83zm10.74-76.52c.9-1.49 2.3-2.59 3.93-3.39 2.5 4.05 5.7 7.6 9.37 10.74a79.44 79.44 0 00-7.23 2.08c-.48.16-1.01.35-1.57.55-3.58-2.68-6.78-6.19-4.5-9.97zm14.22-3.85c4.84 1.17 9.49 2.97 13.64 5.21 1.2.65 2.68 1.53 4.26 2.58.23.35.47.7.72 1.04-3.86.04-7.72.32-11.54.85-4.05-2.83-7.68-6.1-10.53-9.94 1.16.06 2.31.15 3.46.25zm58.75 57.57c-1.57-.45-3.14-.92-4.7-1.41-2.2-2.52-4.79-4.79-7.36-6.73 1.72-.06 3.43-.14 5.15-.29.64-.05 1.28-.11 1.93-.17.34.05.69.09 1.03.13.21.16.43.31.63.47 3.32 2.55 7.21 5.34 9.55 8.95-1.58-.17-3.16-.35-4.74-.54-.5-.14-1-.27-1.5-.41zm-57.49-2.4a47.75 47.75 0 00-2.86-3.04c1.97.68 3.97 1.31 5.98 1.89-.08.65-.13 1.3-.12 1.97-1-.26-2.01-.54-3.01-.82zm21.16-41.81c2.42 2.51 5.14 4.79 8.01 6.86.2.4.37.81.52 1.21-4.81-1.81-9.95-3.9-14.9-6.42 1.25-.05 2.51-.08 3.77-.08 1.31 0 2.18-.67 2.62-1.57zm34.57 5.57a45.71 45.71 0 01-3.38-2.64c1.15.85 2.28 1.73 3.38 2.64zm7.66-1.44c-.8-1.31-1.76-2.56-2.81-3.74 1.76 1.69 3.43 3.54 4.81 5.57-.67-.63-1.34-1.23-2-1.83zm-36.26-9.85c1.06.75 2.19 1.4 3.37 1.97-.02.69.04 1.4.18 2.14-1.38-1.53-2.88-2.94-4.33-4.21-.19-.17-.39-.33-.58-.5.45.2.91.4 1.36.61zm41.8-2.18c-.34-.38-.68-.75-1.02-1.12-.09-.1-.18-.19-.27-.28.38-.4.75-.82 1.08-1.25 1.04.2 2.08.42 3.12.67.1.02.2.05.29.07-.04.03-.07.06-.11.09-.95.73-1.99 1.32-3.09 1.82zm-49.97 18.36c-.48.01-.96.02-1.44.04-6.63-2.08-13.42-3.65-20.29-4.67-.57-.35-1.14-.71-1.7-1.07 2.92-.85 5.86-1.52 8.83-2.03 4.57 2.99 9.54 5.53 14.6 7.72zm-5.42 34.63c-.7-.74-1.25-1.48-1.6-2.21.87.2 1.75.4 2.62.59.3.64.53 1.29.66 1.95-.56-.11-1.13-.22-1.69-.34zm50.74-8.83c.16-.01.32-.02.48-.04.59.18 1.18.37 1.77.56 4.46 1.48 8.76 3.37 12.87 5.65 1.13.63 2.37 1.31 3.59 2.08-6.26-1.22-13.49-3.87-18.71-8.25zm13.86-1.42c3.58 1.19 7.25 2.12 10.97 2.8.22 1.16 0 2.2-.52 3.14-3.17-2.42-6.95-4.38-10.45-5.94zm-1.66-31.07c2.22.4 4.46.72 6.71.96.5.05 1.03.11 1.57.16-2.24.22-4.54.51-6.84.9-.45-.69-.93-1.37-1.43-2.03zm12.69-6.48c-4.68-.39-9.35-.96-13.98-1.71 1.38-.96 2.6-2.1 3.57-3.46a73.47 73.47 0 0111.93 5.3l-1.52-.12zm4.41 47.26c.84-1.42 1.39-3.06 1.56-4.98.02-.24.03-.48.04-.72 2.01 1.18 3.97 2.45 5.87 3.81-2.2.73-4.41 1.28-6.47 1.7-.33.07-.67.13-1 .19zm8.28-30.39c-2.04-.61-4.1-1.17-6.17-1.67-1.7-.7-3.45-1.31-5.21-1.85 1.3-.02 2.6 0 3.88.06 3.22.15 6.47.62 9.61 1.48-.64.73-1.35 1.39-2.11 1.97zm-2.54-9.13c.68-.1 1.35-.22 2.01-.36l1.04.86c-1.01-.2-2.03-.36-3.05-.5zm-34.8-27.58c.48.81.84 1.69 1.01 2.63-1.77.35-3.53.79-5.25 1.32-.11.03-.22.07-.33.11-1.92-.39-3.84-.84-5.73-1.37-1.67-1-3.4-1.93-5.15-2.81 1.95-1.31 4.19-2.24 6.4-2.93 3.06.89 6.09 1.91 9.06 3.06zm-75.26 86.78c1.56-.12 3.11-.28 4.66-.48-.53.35-1.09.68-1.66.98-1-.15-2-.32-3-.5zm-5.18-16.12c.22.03.44.05.66.08.37.26.75.51 1.12.78-.59-.29-1.18-.58-1.77-.86zm-14.33 4.38c0 .52.04 1.05.11 1.58-2.44.35-5.11.86-7.3 2.03l-1.14-.27-.69-.18c.05-1.9.75-3.76 2.33-5.47 2.22.81 4.44 1.58 6.69 2.32zm59.91-4.87c-.44-.46-.85-.94-1.22-1.43 4.46.79 8.93 1.51 13.4 2.17.09.08.17.17.26.25-4.16-.19-8.3-.52-12.44-.99zm16.32-75.55a22.11 22.11 0 00-3.14 2.46c-.7-.28-1.4-.55-2.1-.82.38-.89.86-1.66 1.41-2.33 1.28.21 2.56.44 3.83.69zM96.4 94.69l.39-.3c0 .01-.01.02-.02.03-.88 1.79-1.2 3.51-1.11 5.16-.86-1.64-1.02-3.43.74-4.89zm20.62 40.15c-1.88.64-3.81 1.34-5.74 2.11-4.53-1.91-8.87-4.23-12.89-7.08 3.8.21 7.61.55 11.41 1 2.48 1.17 4.9 2.49 7.22 3.97zm-44.41 25.13c-1.82-.8-3.62-1.63-5.4-2.49 2.33-1.49 5.19-2.51 7.59-3.1-.9 1.34-1.59 2.83-1.97 4.47-.09.38-.15.75-.21 1.13zm86.4.85c2.7.14 5.4.2 8.1.22.75.61 1.52 1.21 2.29 1.8-1.34.1-2.54.16-3.45.21h-.11a61.79 61.79 0 01-6.82-2.24zm65.47-21.89c-.42.02-.83.03-1.25.04-2.3-1.57-4.67-3.03-7.12-4.37.7-.02 1.4-.05 2.1-.08 2.23-.12 4.54-.4 6.68-1.03 1.45 1.66 2.58 3.45 3.07 5.31-1.25.06-2.44.09-3.48.13zM91.07 103.79c1.69 2.5 4.07 4.52 6.4 6.43.14.12.29.23.43.34-.42 0-.83-.01-1.25-.01-1.7-1.28-3.31-2.64-4.67-4.07-.39-.88-.69-1.77-.91-2.69zm9.54 37.3l-1.71.42c-6.42-2.49-12.84-5.33-18.73-8.79.52.12 1.03.24 1.54.36 6.66 1.65 13.09 4.35 18.91 8zM124 161c0-.35-.03-.71-.07-1.06.53.22 1.05.45 1.58.68-.41.15-.82.3-1.22.43-.1-.01-.19-.03-.29-.04zm90.55-74.65c-.22.1-.46.2-.72.3-.97.35-1.98.63-3 .87-3.2-2.44-6.57-4.66-10.04-6.63-.71-.4-1.42-.79-2.14-1.17.79.18 1.57.37 2.34.58 3.97 1.09 8.61 2.8 12.77 5.21.26.28.53.56.78.84zm-64.01-10.04c-.07.3-.11.6-.14.89-1.03-.27-2.05-.53-3.08-.77.42-.1.85-.19 1.28-.27.65.03 1.29.08 1.94.14zm-83.43 57.02c.81-.28 1.63-.54 2.45-.78 2.6 2.4 5.81 4.4 8.85 6.05-2.01-.28-4.02-.48-6.05-.58-4.29-.21-8.61.06-12.86.75-.45-2.69 5.21-4.62 7.61-5.45zm1.14 10.75c5.79-.11 11.62.63 17.21 2.2-.61.28-1.2.58-1.8.88-1.46.05-2.92.15-4.38.3-.94-.13-1.89-.25-2.82-.35-.98-.1-1.97-.17-2.95-.23-2.17-.87-4.49-1.75-6.73-2.76.59-.03 1.09-.04 1.47-.05zm-6.94 10.34c-.53-.3-1.08-.62-1.64-.96 1.08-.18 2.17-.33 3.26-.45-.58.44-1.12.91-1.62 1.41zm21.72 16.98a5.2 5.2 0 01-.48-1.06c1.03.35 2.05.7 3.09 1.02-.09.7-.11 1.4-.07 2.09-.23-.04-.45-.08-.68-.11-.64-.62-1.27-1.27-1.86-1.95zm102.81-7.58c1.15-1.07 2.09-2.35 2.72-3.86l.79-.09c5.28.98 10.6 1.72 15.95 2.21-2.16 1.15-5.31 1.58-7.1 1.95-3.81.79-7.68 1.23-11.57 1.35-.24-.53-.5-1.05-.78-1.56zM56.83 145.31c.91.79 1.93 1.48 3.01 2.11-2.21.29-4.48.64-6.67 1.23-.58-.55-1.13-1.13-1.63-1.72 1.54-.69 3.38-1.21 5.28-1.61zm73.81 43.71l.9.21-1.01.03c.04-.08.08-.16.11-.24zm.88-5.97c-.2-1.47-.67-2.93-1.34-4.3.58.01 1.15 0 1.73.01 1.15 1.21 2.16 2.51 2.96 3.91.26.44.47.86.65 1.27-1.34-.27-2.68-.57-4.01-.89zm2.59-10.39c-2.24-1.92-4.68-3.63-7.26-5.14 3.85.51 7.72.93 11.59 1.23.82.37 1.66.72 2.49 1.06 1 .81 1.99 1.64 2.94 2.52-3.25.22-6.51.33-9.77.33zm61.36-1.96c3.18-.46 6.34-1.13 9.39-2.04 3.47-1.03 6.72-2.96 8.16-6.06 3.13.15 6.26.21 9.39.19-3.46 3.32-9.38 5.1-13.44 6.06-4.19.99-8.42 1.7-12.69 2.18-.28-.11-.55-.22-.82-.33zm39.04-20.96c-.4-.7-.84-1.38-1.32-2.03.31-.29.61-.58.91-.89 1.06-1.1 1.95-2.26 2.68-3.45 1.34-.41 2.61-.96 3.76-1.71 1.52 1.1 2.97 2.28 4.33 3.56.21.19.4.4.6.59-1.47 1.54-4.03 2.17-5.94 2.7-1.66.45-3.33.86-5.01 1.23zM89.94 85.11c-1.83 1.25-3.48 2.72-4.84 4.42-1.93 1.05-3.73 2.35-5.33 3.95a15.22 15.22 0 00-3.1 4.45c-.73-1.27-1.24-2.6-1.45-3.98.86-2.37 2.74-4.48 5.22-6.06 1.37-.87 2.81-1.59 4.3-2.21 1.9-.3 3.75-.45 5.2-.56zM73.82 125.2c-.31.06-.63.13-.95.19-.46-.04-.92-.07-1.37-.11-.01-.02-.02-.04-.03-.05 1.98-.32 3.97-.54 5.98-.66a74 74 0 00-3.62.63zm68.43 59.86c-.36-2.26-1.34-4.43-2.63-6.39 3.29-.13 6.58-.37 9.86-.71 1.87 2.14 3.66 4.56 4.63 6.91-.78.36-1.6.69-2.45.99-3.14-.11-6.28-.37-9.4-.78zm94.19-29.41c2.16-.49 4.29-1.05 6.37-1.72 2.35-.76 4.66-1.92 6.45-3.51.75 1.16 1.4 2.37 1.94 3.66-4.88.89-9.79 1.55-14.73 1.99 0-.14-.02-.28-.03-.42zm-2.78-56.01c-.35.25-.71.49-1.07.72a38.55 38.55 0 00-1.71-1.67c.01-.69-.05-1.38-.16-2.06 1.01.97 1.99 1.98 2.94 3.01zm-63.3-34.04c.01.86.39 1.66 1.21 2.12-.42-.03-.84-.06-1.25-.07-1.37-.62-2.76-1.19-4.17-1.72 1.39-.19 2.8-.3 4.21-.33zm-36.75 3.5c4.05-1.67 8.78-1.95 13.5-1.51-.94.8-1.85 1.66-2.7 2.57-2.81.15-5.57.67-8.14 1.96-1.13.57-2.13 1.31-2.97 2.17-1.48-.12-2.98-.2-4.48-.24.55-2.19 2.33-3.93 4.8-4.95zm-52.03 48.39c1.19-.14 2.37-.26 3.56-.37.99.56 2.01 1.08 3.06 1.56-3.76-.36-7.53-.42-11.28-.17-1.25.08-2.53.19-3.82.34 2.67-1.07 6.66-1.14 8.48-1.36zm4.59 66.91a73.84 73.84 0 01-11.41-6.65c2.27.52 4.55.96 6.85 1.32.36.33.72.64 1.07.94 2.96 2.48 6.1 4.76 9.36 6.83-2-.73-3.96-1.55-5.86-2.44zm55.39 10.67c-.98 0-1.97 0-2.95-.04.12-.1.24-.2.36-.31 4.5-.57 8.94-1.5 13.26-2.89.33 0 .66.01 1 .02-.34.32-.74.63-1.21.91-3.09 1.87-6.91 2.28-10.45 2.3zm23.93-9.81c-.69.08-1.38.16-2.07.23.75-.91 1.39-1.95 1.85-3.13.79-2.02 1.01-3.98.78-5.85 4.97.75 9.99 1.19 15.01 1.31-3 4.83-10.2 6.79-15.57 7.45zm70.83-14.19c-1.5 8.01-14.52 6.25-20.05 5.38-.83-.13-1.65-.29-2.48-.44 7.57-1.4 15.21-4.18 19.86-10.5.33-.45.63-.91.9-1.38 1.35 2.17 2.22 4.54 1.77 6.94z"></path><path fill="#212B50" d="M256.1 130.5c-2.88-6.83-8.15-12.39-14.93-14.81 8.04-10.35 5.56-26.39-3.32-36.04-11.95-12.98-31.65-11.59-47.04-5.4-7.06-10.71-18.77-18.02-31.83-18.98-14.88-1.09-29.67 6.83-37.67 19.26-13.11-6.45-29.76-8.47-42.56-.41-10.8 6.8-15.54 20.77-11.64 32.91.75 2.35 1.82 4.5 3.18 6.41-10.49.44-20.71 6.04-26.89 14.66-9.2 12.84-7.84 31.42.81 44.16 9.1 13.4 25.41 20.63 41.38 20.55 4.89-.03 9.6-.73 14.29 1.02 4.29 1.6 8.11 4.35 12.17 6.44 8.19 4.21 17.09 7.19 26.33 7.76 16.35 1.01 34.11-7.82 39.21-23.98 19.53 5.03 41.28 2.39 58.55-8.24 15.2-9.36 27.63-27.13 19.95-45.3zm-6.7 23.28c-7.86 15.29-25.8 23.47-42.07 25.92-10.39 1.56-21.05.66-31.09-2.37-1.51-.45-3.42.54-3.76 2.13-2.86 13.74-16.42 22.06-29.81 22.52-8.49.29-16.94-2-24.6-5.55-6.76-3.13-13.01-8.23-20.49-9.56-3.99-.71-7.98-.19-11.99-.17-3.81.02-7.59-.41-11.3-1.3-6.74-1.62-13.24-4.68-18.49-9.25-10.59-9.21-15.52-24.38-10.84-37.86 4.86-14.02 21.24-22.33 35.29-17.22 3.71 1.35 5.27-4.53 1.62-5.89-12.03-4.48-12.24-21.89-5.56-30.84 10.23-13.72 31.68-10.38 44.61-3.14 1.41.79 3.38.38 4.18-1.1 6.44-11.83 19.46-19.44 33-18.79 10.8.52 21.04 6.61 27.19 15.46-.3.15-.6.31-.9.46-3.47 1.85-.39 7.12 3.08 5.27.28-.15.56-.29.84-.43.23.5.45 1.01.65 1.52 1.43 3.61 7.34 2.04 5.89-1.62-.32-.81-.67-1.6-1.04-2.38 12.6-4.97 28.53-6.5 38.7 3.31 8.15 7.86 11.41 24.42 1.01 31.93-2.46 1.77-1.6 5.48 1.54 5.69 7.05.47 12.53 5.74 15.3 11.96 3.08 6.94 2.49 14.61-.95 21.3z"></path><path fill="#212B50" d="M224.42 141.1c-8.31 11.8-22.5 18.46-36.85 17.74-3.93-.2-3.92 5.91 0 6.11 16.59.83 32.59-7.24 42.12-20.77 2.27-3.22-3.02-6.27-5.27-3.08zM221.99 224.27l-1.44 15.83c-.36 3.91 5.75 3.89 6.11 0l1.44-15.83c.36-3.91-5.75-3.89-6.11 0zM184.58 234.34l-1.44 25.9c-.22 3.93 5.89 3.91 6.11 0l1.44-25.9c.22-3.93-5.89-3.91-6.11 0zM76.31 220.69v18.71c0 3.93 6.11 3.93 6.11 0v-18.71c0-3.93-6.11-3.94-6.11 0zM50.6 235.89l-1.38-27.34c-.2-3.91-6.3-3.95-6.11-.01l1.38 27.34c.2 3.91 6.3 3.95 6.11.01zM256.64 210.51l-2.88 15.83c-.7 3.84 5.18 5.49 5.89 1.62l2.88-15.83c.7-3.84-5.18-5.49-5.89-1.62zM107.88 223.31l-1.44 33.1c-.17 3.93 5.93 3.92 6.11 0l1.44-33.1c.17-3.93-5.93-3.92-6.11 0z"></path><path d="M157.59 267.44l-1.44-24.46c-.23-3.91-6.34-3.93-6.11 0l1.44 24.46c.23 3.9 6.34 3.93 6.11 0z"></path></svg>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="card bg-orange text-white">
+                        <div class="card-body">
+                            <div class="h1 mb-1">📱</div>
+                            <div class="fw-bold">Partout</div>
+                            <div class="text-white-50 small">Accessible sur tous vos appareils</div>
                         </div>
                     </div>
                 </div>
             </div>
-
-            <div class="clear"></div>
-
         </div>
-    </section><!-- #content end -->
+    </div>
+</div>
+
+{# ============ STATS ============ #}
+<div class="bg-primary-lt py-4">
+    <div class="container-xl">
+        <div class="row text-center g-4">
+            <div class="col-4">
+                <div class="h2 fw-bold text-primary mb-0">100%</div>
+                <div class="text-secondary small">Gratuit</div>
+            </div>
+            <div class="col-4">
+                <div class="h2 fw-bold text-primary mb-0">∞</div>
+                <div class="text-secondary small">Garanties stockées</div>
+            </div>
+            <div class="col-4">
+                <div class="h2 fw-bold text-primary mb-0">0</div>
+                <div class="text-secondary small">Garantie perdue</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{# ============ FONCTIONNALITÉS ============ #}
+<div class="container-xl py-6">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold display-6">Pourquoi choisir GarantiZen ?</h2>
+        <p class="text-secondary lead">Ne perdez plus vos garanties. Stockez, organisez et accédez à vos documents en toute sécurité.</p>
+    </div>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card h-100 card-link card-link-pop">
+                <div class="card-body text-center p-5">
+                    <div class="mb-3">
+                        <span class="avatar avatar-xl bg-primary-lt text-primary">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon">
+                                <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/>
+                                <polyline points="13 2 13 9 20 9"/>
+                            </svg>
+                        </span>
+                    </div>
+                    <h3 class="card-title">Ajout rapide de garanties</h3>
+                    <p class="text-secondary">Téléchargez vos factures et documents de garantie en un clic. Organisez-les par catégorie facilement.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 card-link card-link-pop">
+                <div class="card-body text-center p-5">
+                    <div class="mb-3">
+                        <span class="avatar avatar-xl bg-green-lt text-green">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            </svg>
+                        </span>
+                    </div>
+                    <h3 class="card-title">Stockage sécurisé</h3>
+                    <p class="text-secondary">Vos fichiers sont protégés et accessibles uniquement par vous, grâce à une authentification renforcée.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 card-link card-link-pop">
+                <div class="card-body text-center p-5">
+                    <div class="mb-3">
+                        <span class="avatar avatar-xl bg-orange-lt text-orange">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon">
+                                <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+                                <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+                            </svg>
+                        </span>
+                    </div>
+                    <h3 class="card-title">Organisation simplifiée</h3>
+                    <p class="text-secondary">Classez vos garanties par catégorie : électronique, électroménager, voiture, et bien plus encore.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{# ============ FEATURES AVANCÉES ============ #}
+<div class="bg-dark py-6">
+    <div class="container-xl">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card border border-secondary h-100" style="background-color: #2a2a3d;">
+                    <div class="card-body p-5">
+                        <span class="text-white badge bg-blue mb-3">Fonctionnalité</span>
+                        <h3 class="text-white fw-bold mb-3">Recherche rapide</h3>
+                        <p class="text-white" style="opacity: 0.8;">Trouvez instantanément n'importe quelle garantie grâce à un moteur de recherche performant par nom ou catégorie.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 h-100 bg-primary">
+                    <div class="card-body p-5">
+                        <span class="badge bg-white text-primary mb-3">Fonctionnalité</span>
+                        <h3 class="text-white fw-bold mb-3">Rappels automatiques</h3>
+                        <p class="text-white" style="opacity: 0.85;">Recevez des notifications avant l'expiration de vos garanties pour ne jamais être pris au dépourvu.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border border-secondary h-100" style="background-color: #2a2a3d;">
+                    <div class="card-body p-5">
+                        <span class="text-white badge bg-green mb-3">Fonctionnalité</span>
+                        <h3 class="text-white fw-bold mb-3">Accès partout</h3>
+                        <p class="text-white" style="opacity: 0.8;">Consultez vos garanties depuis votre ordinateur, tablette ou smartphone, où que vous soyez.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{# ============ FAQ ============ #}
+<div class="container-xl py-6">
+    <div class="row g-5 align-items-start">
+        <div class="col-lg-4">
+            <div class="sticky-top" style="top: 2rem;">
+                <h2 class="fw-bold display-6 mb-3">Questions fréquentes</h2>
+                <p class="text-secondary">Vous avez d'autres questions ? Nous sommes là pour vous aider à tirer le meilleur parti de votre expérience.</p>
+                {% if not app.user %}
+                    <a href="{{ path('app_register') }}" class="btn btn-primary mt-3">
+                        Commencer gratuitement
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+        <div class="col-lg-8">
+            <div class="accordion" id="faq-accordion">
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq-1">
+                            Comment puis-je ajouter une garantie ?
+                        </button>
+                    </h2>
+                    <div id="faq-1" class="accordion-collapse collapse show" data-bs-parent="#faq-accordion">
+                        <div class="accordion-body text-secondary">
+                            Connectez-vous à votre compte, puis cliquez sur "Ajouter une garantie". Téléchargez votre facture ou tout autre document lié à la garantie pour l'organiser rapidement.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-2">
+                            Comment mes documents sont-ils protégés ?
+                        </button>
+                    </h2>
+                    <div id="faq-2" class="accordion-collapse collapse" data-bs-parent="#faq-accordion">
+                        <div class="accordion-body text-secondary">
+                            Tous vos documents sont stockés de manière sécurisée, accessibles uniquement par vous grâce à une authentification renforcée et un chiffrement des données.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-3">
+                            Est-ce que je peux recevoir des rappels ?
+                        </button>
+                    </h2>
+                    <div id="faq-3" class="accordion-collapse collapse" data-bs-parent="#faq-accordion">
+                        <div class="accordion-body text-secondary">
+                            Oui, notre système de rappels automatiques vous avertit avant l'expiration de vos garanties, afin de ne jamais passer à côté d'une période de couverture.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-4">
+                            Puis-je accéder à mes garanties depuis mon téléphone ?
+                        </button>
+                    </h2>
+                    <div id="faq-4" class="accordion-collapse collapse" data-bs-parent="#faq-accordion">
+                        <div class="accordion-body text-secondary">
+                            Absolument ! Accédez à vos garanties depuis n'importe quel appareil — téléphone, tablette ou ordinateur — à tout moment.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-5">
+                            Est-ce que le service est payant ?
+                        </button>
+                    </h2>
+                    <div id="faq-5" class="accordion-collapse collapse" data-bs-parent="#faq-accordion">
+                        <div class="accordion-body text-secondary">
+                            Non, le service est entièrement gratuit. Gérez vos garanties sans frais, sans abonnement caché, et sans limite.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-6">
+                            Comment modifier ou supprimer un document ?
+                        </button>
+                    </h2>
+                    <div id="faq-6" class="accordion-collapse collapse" data-bs-parent="#faq-accordion">
+                        <div class="accordion-body text-secondary">
+                            Allez dans "Mes garanties", sélectionnez le document concerné, puis choisissez "Modifier" ou "Supprimer".
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{# ============ CTA FINAL ============ #}
+{% if not app.user %}
+<div class="bg-primary py-6">
+    <div class="container-xl text-center">
+        <h2 class="text-white fw-bold display-6 mb-3">Prêt à ne plus perdre vos garanties ?</h2>
+        <p class="text-white-50 lead mb-4">Rejoignez GarantiZen gratuitement et gérez toutes vos garanties en un seul endroit.</p>
+        <a href="{{ path('app_register') }}" class="btn btn-white btn-lg px-5">
+            Créer mon compte gratuitement
+        </a>
+    </div>
+</div>
+{% endif %}
+
 {% endblock %}

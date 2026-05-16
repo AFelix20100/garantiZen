@@ -65,7 +65,7 @@ class WarrantyType extends AbstractType
                 ],
             ])
             ->add('duration', IntegerType::class, [
-                'label' => 'Durée',
+                'label' => false,
                 'attr' => ['placeholder' => 'Ex. : 12', 'class' => 'form-control'],
                 'label_attr' => ['class' => 'form-label fw-semibold'],
                 'help' => 'Nombre de mois ou d’années selon l’unité choisie.',
@@ -75,17 +75,15 @@ class WarrantyType extends AbstractType
                 ],
             ])
             ->add('durationUnit', ChoiceType::class, [
-                'label' => 'Unité',
+                'label' => false,
                 'choices' => [
                     'Mois' => 'M',
                     'Années' => 'Y',
                 ],
-                'attr' => [
-                    'class' => 'd-flex gap-3'
-                ],
-                'expanded' => true,
+                'expanded' => false,
                 'multiple' => false,
                 'label_attr' => ['class' => 'form-label fw-semibold me-3'],
+                'attr' => [ 'class' => 'd-flex gap-3'],
                 'constraints' => [
                     new NotBlank(['message' => 'Veuillez sélectionner une unité.']),
                 ],

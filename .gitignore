@@ -25,3 +25,5 @@
 ###< friendsofphp/php-cs-fixer ###
 
 /storage/
+
+/db_data/

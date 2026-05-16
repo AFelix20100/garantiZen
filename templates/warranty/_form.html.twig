@@ -1,43 +1,65 @@
-{{ form_start(form) }}
+{{ form_start(form, {'attr': {'class': 'mb-0'}}) }}
+
+{# 1. Titre #}
 <div class="mb-3">
-    {{ form_label(form.title) }}
-    {{ form_widget(form.title) }}
-    {{ form_help(form.title) }}
-    {{ form_errors(form.title) }}
+	{{ form_label(form.title) }}
+	{{ form_widget(form.title) }}
+	{{ form_errors(form.title) }}
+	<small class="form-hint">{{ form_help(form.title) }}</small>
 </div>
 
-<div class="row">
-    <div class="col-md-6 mb-3">
-        {{ form_label(form.category) }}
-        {{ form_widget(form.category) }}
-        {{ form_help(form.category) }}
-        {{ form_errors(form.category) }}
-    </div>
-    <div class="col-md-6 mb-3">
-        {{ form_label(form.startDate) }}
-        {{ form_widget(form.startDate) }}
-        {{ form_help(form.startDate) }}
-        {{ form_errors(form.startDate) }}
-    </div>
+{# 2. Catégorie + Date côte à côte (stack sur mobile) #}
+<div class="row g-3 mb-3">
+	<div class="col-lg-6">
+		{{ form_label(form.category) }}
+		{{ form_widget(form.category) }}
+		{{ form_errors(form.category) }}
+	</div>
+	<div class="col-lg-6">
+		{{ form_label(form.startDate) }}
+		{{ form_widget(form.startDate) }}
+		{{ form_errors(form.startDate) }}
+		<small class="form-hint">{{ form_help(form.startDate) }}</small>
+	</div>
 </div>
 
+{# 3. Durée + Unité RESPONSIVE avec boutons radio #}
 
-<div class="row">
+<div class="row align-items-center mb-4">
+	<label class="form-label fw-semibold form-label">Durée de la garantie</label>
 
-    <div class="col-md-3 mb-3">
-        {{ form_label(form.duration) }}
-        {{ form_widget(form.duration) }}
-        {{ form_help(form.duration) }}
-        {{ form_errors(form.duration) }}
-    </div>
-    <div class="col-md-3 mb-3">
-        {{ form_label(form.durationUnit) }}
-        {{ form_widget(form.durationUnit) }}
-        {{ form_errors(form.durationUnit) }}
-    </div>
+	<div class="col">
+		{{ form_label(form.duration) }}
+		{{ form_widget(form.duration) }}
+		{{ form_errors(form.duration) }}
+	</div>
+
+	<div class="col">
+		{{ form_label(form.durationUnit) }}
+		{{ form_widget(form.durationUnit) }}
+		{{ form_errors(form.durationUnit) }}
+	</div>
+
+	<small class="form-hint">{{ form_help(form.duration) }}</small>
+    
 </div>
 
-<button class="btn btn-primary w-100 fw-semibold py-2">
-    {{ button_label|default('Enregistrer') }}
-</button>
-{{ form_end(form) }}
+{# 4. Boutons submit et annuler #}<div class="border-top pt-4 mt-2">
+
+<div class="row g-2">
+	<div class="col-sm-6 order-sm-2">
+		<button type="submit" class="btn btn-primary w-100">
+			<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon me-1">
+				<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+				<polyline points="17 21 17 13 7 13 7 21"/>
+				<polyline points="7 3 7 8 15 8"/>
+			</svg>
+			{{ button_label|default('Enregistrer') }}
+		</button>
+	</div>
+	<div class="col-sm-6 order-sm-1">
+		<a href="{{ path('app_warranty_index') }}" class="btn btn-outline-secondary w-100">
+			Annuler
+		</a>
+	</div>
+</div></div>{{ form_end(form) }}
