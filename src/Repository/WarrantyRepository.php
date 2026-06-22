@@ -54,6 +54,23 @@ class WarrantyRepository extends ServiceEntityRepository
             ->getQuery()
             ->getSingleScalarResult();
     }
+    
+    public function findExpiringSoon(User $user, int $days = 30): array
+    {
+        $now = new \DateTimeImmutable('today');
+        $soon = $now->modify("+{$days} days");
+
+        return $this->createQueryBuilder('w')
+            ->where('w.user = :user')
+            ->andWhere('w.endDate >= :now')
+            ->andWhere('w.endDate <= :soon')
+            ->setParameter('user', $user)
+            ->setParameter('now', $now)
+            ->setParameter('soon', $soon)
+            ->orderBy('w.endDate', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
 
     //    /**
     //     * @return Warranty[] Returns an array of Warranty objects

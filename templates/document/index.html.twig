@@ -1,39 +1,102 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Document index{% endblock %}
+{% block title %}Documents | GarantiZen{% endblock %}
 
 {% block body %}
-    <h1>Document index</h1>
+<div class="container-xl py-4">
 
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Id</th>
-                <th>FileName</th>
-                <th>Warranty title</th>
-                <th>UploadedAt</th>
-                <th>actions</th>
-            </tr>
-        </thead>
-        <tbody>
-        {% for document in documents %}
-            <tr>
-                <td>{{ document.id }}</td>
-                <td>{{ document.originalFileName }}</td>
-                <td>{{ document.warranty.title }}</td>
-                <td>{{ document.uploadedAt ? document.uploadedAt|date('Y-m-d H:i:s') : '' }}</td>
-                <td>
-                    <a href="{{ path('app_document_show', {'id': document.id}) }}">show</a>
-                    <a href="{{ path('app_document_edit', {'id': document.id}) }}">edit</a>
-                </td>
-            </tr>
-        {% else %}
-            <tr>
-                <td colspan="4">no records found</td>
-            </tr>
-        {% endfor %}
-        </tbody>
-    </table>
+    {# EN-TÊTE #}
+    <div class="page-header mb-4">
+        <div class="row align-items-center">
+            <div class="col">
+                <h2 class="page-title">Documents</h2>
+                <p class="text-secondary mt-1">Toutes vos factures et preuves d'achat.</p>
+            </div>
+            <div class="col-auto">
+                <a href="{{ path('app_document_new') }}" class="btn btn-primary">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon me-1">
+                        <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+                    </svg>
+                    Ajouter un document
+                </a>
+            </div>
+        </div>
+    </div>
 
-    <a href="{{ path('app_document_new') }}">Create new</a>
+    {# LISTE #}
+    {% if documents|length > 0 %}
+        <div class="card">
+            <div class="table-responsive">
+                <table class="table table-vcenter card-table">
+                    <thead>
+                        <tr>
+                            <th>Document</th>
+                            <th>Garantie associée</th>
+                            <th>Ajouté le</th>
+                            <th class="w-1"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for document in documents %}
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center gap-3">
+                                        <span class="avatar avatar-sm bg-blue-lt text-blue">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon">
+                                                <path d="M14 3v4a1 1 0 0 0 1 1h4"/>
+                                                <path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/>
+                                            </svg>
+                                        </span>
+                                        <div class="text-truncate" style="max-width: 250px;">
+                                            {{ document.originalFileName }}
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <a href="{{ path('app_warranty_show', {'id': document.warranty.id}) }}"
+                                       class="text-reset">
+                                        {{ document.warranty.title }}
+                                    </a>
+                                </td>
+                                <td class="text-secondary">
+                                    {{ document.uploadedAt ? document.uploadedAt|date('d/m/Y') : 'N/A' }}
+                                </td>
+                                <td>
+                                    <a href="{{ path('app_document_show', {'id': document.id}) }}"
+                                       class="btn btn-sm btn-outline-primary">
+                                        Ouvrir
+                                    </a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    {% else %}
+        <div class="card">
+            <div class="card-body">
+                <div class="empty py-5">
+                    <div class="empty-img">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon text-secondary">
+                            <path d="M14 3v4a1 1 0 0 0 1 1h4"/>
+                            <path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/>
+                        </svg>
+                    </div>
+                    <p class="empty-title">Aucun document</p>
+                    <p class="empty-subtitle text-secondary">
+                        Ajoutez vos factures et preuves d'achat pour les retrouver facilement.
+                    </p>
+                    <div class="empty-action">
+                        <a href="{{ path('app_document_new') }}" class="btn btn-primary">
+                            Ajouter un document
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+
+</div>
 {% endblock %}

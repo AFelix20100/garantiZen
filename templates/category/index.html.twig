@@ -1,41 +1,90 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Category index{% endblock %}
+{% block title %}Catégories | GarantiZen{% endblock %}
 
 {% block body %}
-    <h1>Category index</h1>
+<div class="container-xl py-4">
 
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Id</th>
-                <th>Name</th>
-                <th>Color</th>
-                <th>CreatedAt</th>
-                <th>UpdatedAt</th>
-                <th>actions</th>
-            </tr>
-        </thead>
-        <tbody>
-        {% for category in categories %}
-            <tr>
-                <td>{{ category.id }}</td>
-                <td>{{ category.name }}</td>
-                <td>{{ category.color }}</td>
-                <td>{{ category.createdAt ? category.createdAt|date('Y-m-d H:i:s') : '' }}</td>
-                <td>{{ category.updatedAt ? category.updatedAt|date('Y-m-d H:i:s') : '' }}</td>
-                <td>
-                    <a href="{{ path('app_category_show', {'id': category.id}) }}">show</a>
-                    <a href="{{ path('app_category_edit', {'id': category.id}) }}">edit</a>
-                </td>
-            </tr>
-        {% else %}
-            <tr>
-                <td colspan="6">no records found</td>
-            </tr>
-        {% endfor %}
-        </tbody>
-    </table>
+    {# EN-TÊTE #}
+    <div class="page-header mb-4">
+        <div class="row align-items-center">
+            <div class="col">
+                <h2 class="page-title">Catégories</h2>
+                <p class="text-secondary mt-1">Organisez vos garanties par catégorie.</p>
+            </div>
+            <div class="col-auto">
+                <a href="{{ path('app_category_new') }}" class="btn btn-primary">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon me-1">
+                        <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+                    </svg>
+                    Nouvelle catégorie
+                </a>
+            </div>
+        </div>
+    </div>
 
-    <a href="{{ path('app_category_new') }}">Create new</a>
+    {# LISTE #}
+    {% if categories|length > 0 %}
+        <div class="row g-3">
+            {% for category in categories %}
+                <div class="col-sm-6 col-lg-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center gap-3 mb-3">
+                                <span class="avatar"
+                                      style="background-color: {{ category.color|default('#6c757d') }}20; color: {{ category.color|default('#6c757d') }};">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon">
+                                        <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+                                        <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+                                    </svg>
+                                </span>
+                                <div>
+                                    <div class="fw-semibold">{{ category.name }}</div>
+                                    <div class="text-secondary small">
+                                        Créée le {{ category.createdAt ? category.createdAt|date('d/m/Y') : 'N/A' }}
+                                    </div>
+                                </div>
+                                <div class="ms-auto">
+                                    <span class="badge" style="background-color: {{ category.color|default('#6c757d') }}; width: 20px; height: 20px; border-radius: 50%; display: inline-block;"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer d-flex gap-2">
+                            <a href="{{ path('app_category_show', {'id': category.id}) }}" class="btn btn-sm btn-outline-secondary flex-fill">
+                                Voir
+                            </a>
+                            <a href="{{ path('app_category_edit', {'id': category.id}) }}" class="btn btn-sm btn-outline-primary flex-fill">
+                                Modifier
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+    {% else %}
+        <div class="card">
+            <div class="card-body">
+                <div class="empty py-5">
+                    <div class="empty-img">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon text-secondary">
+                            <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+                            <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+                        </svg>
+                    </div>
+                    <p class="empty-title">Aucune catégorie</p>
+                    <p class="empty-subtitle text-secondary">
+                        Créez votre première catégorie pour organiser vos garanties.
+                    </p>
+                    <div class="empty-action">
+                        <a href="{{ path('app_category_new') }}" class="btn btn-primary">
+                            Créer une catégorie
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+
+</div>
 {% endblock %}

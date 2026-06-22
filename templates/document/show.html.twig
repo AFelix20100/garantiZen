@@ -1,30 +1,108 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Document{% endblock %}
+{% block title %}{{ document.originalFileName }} | GarantiZen{% endblock %}
 
 {% block body %}
-    <h1>Document</h1>
+<div class="container-xl py-4">
 
-    <table class="table">
-        <tbody>
-            <tr>
-                <th>Id</th>
-                <td>{{ document.id }}</td>
-            </tr>
-            <tr>
-                <th>FileName</th>
-                <td>{{ document.originalFileName }}</td>
-            </tr>
-            <tr>
-                <th>UploadedAt</th>
-                <td>{{ document.uploadedAt ? document.uploadedAt|date('Y-m-d H:i:s') : '' }}</td>
-            </tr>
-        </tbody>
-    </table>
+    {# EN-TÊTE #}
+    <div class="page-header mb-4">
+        <div class="row align-items-center">
+            <div class="col-auto">
+                <a href="{{ path('app_document_index') }}" class="btn btn-outline-secondary btn-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon me-1">
+                        <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+                    </svg>
+                    Retour
+                </a>
+            </div>
+            <div class="col">
+                <h2 class="page-title">{{ document.originalFileName }}</h2>
+                <p class="text-secondary mt-1">
+                    Associé à
+                    <a href="{{ path('app_warranty_show', {'id': document.warranty.id}) }}">
+                        {{ document.warranty.title }}
+                    </a>
+                </p>
+            </div>
+            <div class="col-auto">
+                <a href="{{ path('app_document_download', {'id': document.id}) }}"
+                   class="btn btn-primary">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon me-1">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="7 10 12 15 17 10"/>
+                        <line x1="12" y1="15" x2="12" y2="3"/>
+                    </svg>
+                    Télécharger
+                </a>
+            </div>
+        </div>
+    </div>
 
-    <a href="{{ path('app_document_index') }}">back to list</a>
+    <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-8">
 
-    <a href="{{ path('app_document_edit', {'id': document.id}) }}">edit</a>
+            {# CARD INFO #}
+            <div class="card mb-3">
+                <div class="card-body">
+                    <div class="d-flex align-items-center gap-4 py-2">
+                        <span class="avatar avatar-xl bg-blue-lt text-blue">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon">
+                                <path d="M14 3v4a1 1 0 0 0 1 1h4"/>
+                                <path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/>
+                            </svg>
+                        </span>
+                        <div>
+                            <div class="h3 mb-1 text-truncate" style="max-width: 300px;">
+                                {{ document.originalFileName }}
+                            </div>
+                            <div class="text-secondary small">
+                                Ajouté le {{ document.uploadedAt ? document.uploadedAt|date('d/m/Y à H:i') : 'N/A' }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <div class="text-secondary small mb-1">Garantie associée</div>
+                            <div class="fw-semibold">
+                                <a href="{{ path('app_warranty_show', {'id': document.warranty.id}) }}"
+                                   class="text-reset">
+                                    {{ document.warranty.title }}
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="text-secondary small mb-1">Catégorie</div>
+                            <div class="fw-semibold">
+                                {% if document.warranty.category %}
+                                    <span class="badge"
+                                          style="background-color: {{ document.warranty.category.color|default('#6c757d') }}20; color: {{ document.warranty.category.color|default('#6c757d') }}; border: 1px solid {{ document.warranty.category.color|default('#6c757d') }}40;">
+                                        {{ document.warranty.category.name }}
+                                    </span>
+                                {% else %}
+                                    <span class="text-secondary">Sans catégorie</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-    {{ include('document/_delete_form.html.twig') }}
+            {# ZONE DANGER #}
+            <div class="card border-danger">
+                <div class="card-body">
+                    <h4 class="card-title text-danger mb-1">Zone de danger</h4>
+                    <p class="text-secondary small mb-3">
+                        La suppression du document est irréversible.
+                    </p>
+                    {{ include('document/_delete_form.html.twig') }}
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
 {% endblock %}

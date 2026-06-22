@@ -1,244 +1,137 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Modifier la garantie
-{% endblock %}
+{% block title %}Modifier {{ warranty.title }} | GarantiZen{% endblock %}
 
 {% block body %}
-	<div class="page-wrapper bg-body-tertiary">
-
-		<div class="page-header d-print-none">
-			<div class="container-xl">
-
-				<div class="row align-items-center gy-3">
-
-					<div class="col">
-
-						<div class="page-pretitle">
-							Gestion des garanties
-						</div>
-
-						<h2 class="page-title">
-							Modifier la garantie
-						</h2>
-
-					</div>
-
-					<div class="col-auto ms-auto d-print-none">
-
-						<div class="btn-list">
-
-							<a href="{{ path('app_warranty_show', {'id': warranty.id}) }}" class="btn btn-outline-secondary">
-								<i class="ti ti-eye me-1"></i>
-								Voir
-							</a>
-
-							<a href="{{ path('app_warranty_index') }}" class="btn btn-outline-secondary">
-								<i class="ti ti-list me-1"></i>
-								Liste
-							</a>
-
-						</div>
-
-					</div>
-
-				</div>
-
-			</div>
-		</div>
-
-		<div class="page-body">
-			<div class="container-xl">
-
-				<div class="row justify-content-center">
-
-					<div class="col-12 col-xl-11">
-
-						<div class="card border-0 shadow-sm overflow-hidden">
-
-							<div
-								class="row g-0">
-
-								{# SIDEBAR VISUELLE #}
-								<div class="col-lg-4">
-
-									<div
-										class="position-relative h-100 bg-primary text-white">
-
-										{# Overlay #}
-										<div class="position-absolute top-0 start-0 w-100 h-100" style="
-																						background:
-																						linear-gradient(
-																						180deg,
-																						rgba(0,0,0,.15) 0%,
-																						rgba(0,0,0,.45) 100%
-																						);
-																						z-index:1;
-																						"></div>
-
-										{# Image #}
-										<div class="position-absolute top-0 start-0 w-100 h-100" style="
-																						background-image:url('{{ warranty.image|default(asset('images/1.jpg')) }}');
-																						background-size:cover;
-																						background-position:center;
-																						filter:brightness(.95);
-																						"></div>
-
-										{# Contenu #}
-										<div class="position-relative z-1 p-5 d-flex flex-column h-100">
-
-											<div class="mb-auto">
-
-												<span class="badge bg-white text-primary mb-3">
-													Garantie produit
-												</span>
-
-												<h1 class="display-6 fw-bold lh-sm mb-3">
-													{{ warranty.title|default('Votre garantie') }}
-												</h1>
-
-												<p class="text-white text-opacity-75 fs-5 mb-0">
-													Modifiez facilement les informations,
-																										la durée et les paramètres de votre garantie.
-												</p>
-
-											</div>
-
-											<div class="mt-5">
-
-												<div class="row g-3">
-
-													<div class="col-6">
-
-														<div class="card bg-white bg-opacity-10 border-0 backdrop-blur">
-
-															<div class="card-body p-3">
-
-																<div class="text-white text-opacity-75 small">
-																	Statut
-																</div>
-
-																<div class="d-flex justify-content-center fw-semibold">
-																	{% if warrantyIsActive(warranty) %}
-																		<span class="status status-green">
-																			Active
-																		</span>
-																	{% else %}
-																		<span class="status status-red">
-																			Expirée
-																		</span>
-																	{% endif %}
-																</div>
-
-
-															</div>
-
-														</div>
-
-													</div>
-
-													<div class="col-6">
-
-														<div class="card bg-white bg-opacity-10 border-0 backdrop-blur">
-
-															<div class="card-body p-3">
-
-																<div class="text-white text-opacity-75 small">
-																	ID
-																</div>
-
-																<div class="d-flex justify-content-center fw-semibold">
-																	#{{ warranty.id }}
-																</div>
-
-															</div>
-
-														</div>
-
-													</div>
-
-												</div>
-
-											</div>
-
-										</div>
-
-									</div>
-
-								</div>
-
-								{# FORMULAIRE #}
-								<div class="col-lg-8 bg-white">
-
-									<div
-										class="card-body p-4 p-md-5">
-
-										{# Header #}
-										<div class="mb-5">
-
-											<div class="d-flex align-items-center gap-3 mb-3">
-
-												<div>
-
-													<h2 class="mb-1">
-														Modifier la garantie
-													</h2>
-
-													<div class="text-secondary">
-														Mettez à jour les informations du produit couvert.
-													</div>
-
-												</div>
-
-											</div>
-
-										</div>
-
-										{# FORMULAIRE #}
-										<div class="warranty-form">
-
-											{{ include('warranty/_form.html.twig', {
-                                                button_label: 'Enregistrer les modifications'
-                                                }) }}
-
-										</div>
-
-										{# FOOTER ACTIONS #}
-										<div class="border-top pt-4 mt-5">
-
-											<div class="d-flex flex-column flex-md-row gap-3 align-items-stretch align-items-md-center">
-
-												<a href="{{ path('app_warranty_show', {'id': warranty.id}) }}" class="btn btn-outline-secondary">
-													<i class="ti ti-arrow-left me-1"></i>
-													Retour à la garantie
-												</a>
-
-												<a href="{{ path('app_warranty_index') }}" class="btn btn-outline-secondary">
-													<i class="ti ti-layout-grid me-1"></i>
-													Toutes les garanties
-												</a>
-
-												<div class="ms-md-auto">
-													{{ include('warranty/_delete_form.html.twig') }}
-												</div>
-
-											</div>
-
-										</div>
-
-									</div>
-
-								</div>
-
-							</div>
-
-						</div>
-
-					</div>
-
-				</div>
-
-			</div>
-		</div>
-
-	</div>
+<div class="page-wrapper">
+
+    <div class="page-header d-print-none">
+        <div class="container-xl">
+            <div class="row align-items-center">
+                <div class="col">
+                    <div class="page-pretitle">Gestion des garanties</div>
+                    <h2 class="page-title">Modifier la garantie</h2>
+                </div>
+                <div class="col-auto ms-auto d-print-none">
+                    <div class="btn-list">
+                        <a href="{{ path('app_warranty_show', {'id': warranty.id}) }}" class="btn btn-outline-secondary">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon me-1">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+                            </svg>
+                            Voir
+                        </a>
+                        <a href="{{ path('app_warranty_index') }}" class="btn btn-outline-secondary">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon me-1">
+                                <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/>
+                                <line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>
+                            </svg>
+                            Liste
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="page-body">
+        <div class="container-xl">
+            <div class="row justify-content-center">
+                <div class="col-12 col-xl-11">
+                    <div class="card border-0 shadow-sm overflow-hidden">
+                        <div class="row g-0">
+
+                            {# SIDEBAR VISUELLE #}
+                            <div class="col-lg-4 d-none d-lg-block">
+                                <div class="position-relative h-100 bg-primary text-white" style="min-height: 400px;">
+
+                                    {# Overlay dégradé #}
+                                    <div class="position-absolute top-0 start-0 w-100 h-100" style="background: linear-gradient(180deg, rgba(0,0,0,.15) 0%, rgba(0,0,0,.50) 100%); z-index: 1;"></div>
+
+                                    {# Image de fond #}
+                                    <div class="position-absolute top-0 start-0 w-100 h-100" style="background-image: url('{{ asset('images/1.jpg') }}'); background-size: cover; background-position: center;"></div>
+
+                                    {# Contenu #}
+                                    <div class="position-relative p-5 d-flex flex-column h-100" style="z-index: 2;">
+                                        <div class="mb-auto">
+                                            <span class="badge bg-white text-primary mb-3">Garantie produit</span>
+                                            <h2 class="fw-bold text-white lh-sm mb-3">
+                                                {{ warranty.title }}
+                                            </h2>
+                                            <p class="text-white-75 mb-0">
+                                                Modifiez les informations, la durée et les paramètres de votre garantie.
+                                            </p>
+                                        </div>
+
+                                        {# Stats en bas de la sidebar #}
+                                        <div class="mt-5">
+                                            <div class="row g-3">
+                                                <div class="col-6">
+                                                    <div class="card bg-white bg-opacity-10 border-0">
+                                                        <div class="card-body p-3 text-center">
+                                                            <div class="text-white text-opacity-75 small mb-1">Statut</div>
+                                                            {% if warrantyIsActive(warranty) %}
+                                                                <span class="status status-green text-white">Active</span>
+                                                            {% else %}
+                                                                <span class="status status-red text-white">Expirée</span>
+                                                            {% endif %}
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-6">
+                                                    <div class="card bg-white bg-opacity-10 border-0">
+                                                        <div class="card-body p-3 text-center">
+                                                            <div class="text-white text-opacity-75 small mb-1">ID</div>
+                                                            <div class="fw-bold text-white">#{{ warranty.id }}</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            {# FORMULAIRE #}
+                            <div class="col-lg-8">
+                                <div class="card-body p-4 p-md-5">
+
+                                    <div class="mb-4">
+                                        <h3 class="mb-1">Modifier la garantie</h3>
+                                        <p class="text-secondary">Mettez à jour les informations du produit couvert.</p>
+                                    </div>
+
+                                    {{ include('warranty/_form.html.twig', {
+                                        button_label: 'Enregistrer les modifications'
+                                    }) }}
+
+                                    {# Actions supplémentaires #}
+                                    <div class="border-top pt-4 mt-4">
+                                        <div class="d-flex flex-wrap gap-2 align-items-center">
+                                            <a href="{{ path('app_warranty_show', {'id': warranty.id}) }}" class="btn btn-outline-secondary">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon me-1">
+                                                    <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+                                                </svg>
+                                                Retour à la garantie
+                                            </a>
+                                            <a href="{{ path('app_warranty_index') }}" class="btn btn-outline-secondary">
+                                                Toutes les garanties
+                                            </a>
+                                            <div class="ms-auto">
+                                                {{ include('warranty/_delete_form.html.twig') }}
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
 {% endblock %}

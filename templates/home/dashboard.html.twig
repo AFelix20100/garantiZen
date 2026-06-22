@@ -1,0 +1,243 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Dashboard | GarantiZen{% endblock %}
+
+{% block body %}
+<div class="container-xl py-4">
+
+    {# EN-TÊTE #}
+    <div class="page-header mb-4">
+        <div class="row align-items-center">
+            <div class="col">
+                <h2 class="page-title">
+                    Bonjour {{ app.user.firstName ?? app.user.email }} 👋
+                </h2>
+                <p class="text-secondary mt-1">Voici un résumé de vos garanties.</p>
+            </div>
+            <div class="col-auto">
+                <a href="{{ path('app_warranty_new') }}" class="btn btn-primary">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon me-1">
+                        <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+                    </svg>
+                    Ajouter une garantie
+                </a>
+            </div>
+        </div>
+    </div>
+
+    {# ============ STATS ============ #}
+    <div class="row g-3 mb-4">
+        <div class="col-sm-6 col-lg-3">
+            <div class="card">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <span class="avatar avatar-md bg-blue-lt text-blue me-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon">
+                                <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+                                <path d="M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v0a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2z"/>
+                            </svg>
+                        </span>
+                        <div>
+                            <div class="text-secondary small">Total</div>
+                            <div class="h3 mb-0 fw-bold">{{ total }}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+            <div class="card">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <span class="avatar avatar-md bg-green-lt text-green me-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            </svg>
+                        </span>
+                        <div>
+                            <div class="text-secondary small">Actives</div>
+                            <div class="h3 mb-0 fw-bold text-green">{{ actives }}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+            <div class="card">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <span class="avatar avatar-md bg-red-lt text-red me-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon">
+                                <circle cx="12" cy="12" r="10"/>
+                                <line x1="12" y1="8" x2="12" y2="12"/>
+                                <line x1="12" y1="16" x2="12.01" y2="16"/>
+                            </svg>
+                        </span>
+                        <div>
+                            <div class="text-secondary small">Expirées</div>
+                            <div class="h3 mb-0 fw-bold text-red">{{ expirees }}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+            <div class="card">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <span class="avatar avatar-md bg-orange-lt text-orange me-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon">
+                                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                                <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                            </svg>
+                        </span>
+                        <div>
+                            <div class="text-secondary small">Expirent bientôt</div>
+                            <div class="h3 mb-0 fw-bold text-orange">{{ expiringSoon|length }}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+
+        {# ============ GARANTIES QUI EXPIRENT BIENTÔT ============ #}
+        <div class="col-lg-6">
+            <div class="card h-100">
+                <div class="card-header d-flex align-items-center justify-content-between">
+                    <h3 class="card-title mb-0">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon text-orange me-1">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                        </svg>
+                        Expirent dans 30 jours
+                    </h3>
+                    <a href="{{ path('app_warranty_index') }}" class="btn btn-sm btn-outline-secondary">
+                        Voir tout
+                    </a>
+                </div>
+                <div class="card-body p-0">
+                    {% if expiringSoon|length > 0 %}
+                        <div class="list-group list-group-flush">
+                            {% for warranty in expiringSoon %}
+                                <a href="{{ path('app_warranty_show', {'id': warranty.id}) }}"
+                                   class="list-group-item list-group-item-action d-flex align-items-center gap-3 py-3 px-4">
+                                    <span class="avatar avatar-sm bg-orange-lt text-orange flex-shrink-0">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon">
+                                            <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+                                            <path d="M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v0a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2z"/>
+                                        </svg>
+                                    </span>
+                                    <div class="flex-fill">
+                                        <div class="fw-semibold">{{ warranty.title }}</div>
+                                        <div class="text-secondary small">
+                                            {{ warranty.category ? warranty.category.name : 'Sans catégorie' }}
+                                        </div>
+                                    </div>
+                                    <div class="text-end flex-shrink-0">
+                                        <div class="text-orange fw-semibold small">
+                                            {{ warranty.endDate|date('d/m/Y') }}
+                                        </div>
+                                        <div class="text-secondary small">
+                                            {% set diff = warranty.endDate|date('U') - "now"|date('U') %}
+                                            {% set daysLeft = (diff / 86400)|round(0, 'ceil') %}
+                                            {{ daysLeft }} jour{{ daysLeft > 1 ? 's' : '' }}
+                                        </div>
+                                    </div>
+                                </a>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <div class="empty py-4">
+                            <div class="empty-title">Aucune garantie n'expire bientôt</div>
+                            <p class="empty-subtitle text-secondary">Vous êtes tranquille pour les 30 prochains jours.</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        {# ============ DERNIÈRES GARANTIES ============ #}
+        <div class="col-lg-6">
+            <div class="card h-100">
+                <div class="card-header d-flex align-items-center justify-content-between">
+                    <h3 class="card-title mb-0">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon text-primary me-1">
+                            <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+                            <path d="M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v0a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2z"/>
+                        </svg>
+                        Dernières garanties
+                    </h3>
+                    <a href="{{ path('app_warranty_new') }}" class="btn btn-sm btn-primary">
+                        + Ajouter
+                    </a>
+                </div>
+                <div class="card-body p-0">
+                    {% if recentWarranties|length > 0 %}
+                        <div class="list-group list-group-flush">
+                            {% for warranty in recentWarranties %}
+                                <a href="{{ path('app_warranty_show', {'id': warranty.id}) }}"
+                                   class="list-group-item list-group-item-action d-flex align-items-center gap-3 py-3 px-4">
+                                    <span class="avatar avatar-sm flex-shrink-0"
+                                          style="background-color: {{ warranty.category.color|default('#6c757d') }}20; color: {{ warranty.category.color|default('#6c757d') }};">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon">
+                                            <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+                                            <path d="M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v0a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2z"/>
+                                        </svg>
+                                    </span>
+                                    <div class="flex-fill">
+                                        <div class="fw-semibold">{{ warranty.title }}</div>
+                                        <div class="text-secondary small">
+                                            {{ warranty.category ? warranty.category.name : 'Sans catégorie' }}
+                                        </div>
+                                    </div>
+                                    <div class="flex-shrink-0">
+                                        {% if warrantyIsActive(warranty) %}
+                                            <span class="badge bg-green-lt text-green">
+                                                <span class="status-dot status-dot-animated bg-green me-1"></span>
+                                                Active
+                                            </span>
+                                        {% else %}
+                                            <span class="badge bg-red-lt text-red">Expirée</span>
+                                        {% endif %}
+                                    </div>
+                                </a>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <div class="empty py-4">
+                            <div class="empty-title">Aucune garantie</div>
+                            <p class="empty-subtitle text-secondary">Ajoutez votre première garantie.</p>
+                            <div class="empty-action">
+                                <a href="{{ path('app_warranty_new') }}" class="btn btn-primary btn-sm">
+                                    Ajouter une garantie
+                                </a>
+                            </div>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    {# ============ CTA SI PAS DE GARANTIES ============ #}
+    {% if total == 0 %}
+        <div class="card bg-primary mt-4">
+            <div class="card-body text-center py-5">
+                <h3 class="text-white fw-bold mb-2">Commencez dès maintenant !</h3>
+                <p class="text-white-75 mb-4">Ajoutez votre première garantie et ne perdez plus jamais un document.</p>
+                <a href="{{ path('app_warranty_new') }}" class="btn btn-white">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon me-1">
+                        <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+                    </svg>
+                    Ajouter ma première garantie
+                </a>
+            </div>
+        </div>
+    {% endif %}
+
+</div>
+{% endblock %}

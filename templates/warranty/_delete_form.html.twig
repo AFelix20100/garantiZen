@@ -1,38 +1,57 @@
+{# Bouton déclencheur #}
 <button type="button"
-        class="btn btn-danger flex-grow-1 d-flex align-items-center justify-content-center"
+        class="btn btn-danger w-100"
         data-bs-toggle="modal"
         data-bs-target="#deleteWarrantyModal{{ warranty.id }}">
-    <i class="bi bi-trash me-1"></i> Supprimer
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon me-1">
+        <polyline points="3 6 5 6 21 6"/>
+        <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+        <path d="M10 11v6"/><path d="M14 11v6"/>
+        <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+    </svg>
+    Supprimer
 </button>
 
-<div class="modal fade" id="deleteWarrantyModal{{ warranty.id }}" tabindex="-1" aria-labelledby="deleteWarrantyLabel{{ warranty.id }}" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
+{# Modal de confirmation #}
+<div class="modal modal-blur fade"
+     id="deleteWarrantyModal{{ warranty.id }}"
+     tabindex="-1"
+     aria-labelledby="deleteWarrantyLabel{{ warranty.id }}"
+     aria-hidden="true">
+    <div class="modal-dialog modal-sm modal-dialog-centered">
         <div class="modal-content">
 
-            <div class="modal-header bg-danger text-white">
-                <h5 class="modal-title" id="deleteWarrantyLabel{{ warranty.id }}">
-                    Confirmer la suppression
-                </h5>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fermer"></button>
-            </div>
-
             <div class="modal-body">
-                Voulez-vous vraiment supprimer la garantie <strong>« {{ warranty.title }} »</strong> ?
-                <br><span class="text-muted">Cette action est irréversible.</span>
+                <div class="modal-title mb-2">Confirmer la suppression</div>
+                <div class="text-secondary">
+                    Voulez-vous vraiment supprimer la garantie <strong>« {{ warranty.title }} »</strong> ?
+                    Cette action est irréversible.
+                </div>
             </div>
 
             <div class="modal-footer">
-                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
-                    Annuler
-                </button>
-
-                <form method="post" action="{{ path('app_warranty_delete', {'id': warranty.id}) }}">
-                    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ warranty.id) }}">
-                    <button type="submit" class="btn btn-danger">
-                        <i class="bi bi-trash"></i> Supprimer
-                    </button>
-                </form>
+                <div class="w-100">
+                    <div class="row g-2">
+                        <div class="col">
+                            <button type="button"
+                                    class="btn btn-outline-secondary w-100"
+                                    data-bs-dismiss="modal">
+                                Annuler
+                            </button>
+                        </div>
+                        <div class="col">
+                            <form method="post" action="{{ path('app_warranty_delete', {'id': warranty.id}) }}">
+                                <input type="hidden" name="_method" value="DELETE">
+                                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ warranty.id) }}">
+                                <button type="submit" class="btn btn-danger w-100">
+                                    Supprimer
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
             </div>
+
         </div>
     </div>
 </div>

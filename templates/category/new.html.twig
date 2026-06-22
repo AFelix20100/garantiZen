@@ -1,11 +1,48 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}New Category{% endblock %}
+{% block title %}Nouvelle catégorie | GarantiZen{% endblock %}
 
 {% block body %}
-    <h1>Create new Category</h1>
+<div class="container-xl py-4">
 
-    {{ include('category/_form.html.twig') }}
+    {# EN-TÊTE #}
+    <div class="page-header mb-4">
+        <div class="row align-items-center">
+            <div class="col-auto">
+                <a href="{{ path('app_category_index') }}" class="btn btn-outline-secondary btn-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon me-1">
+                        <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+                    </svg>
+                    Retour
+                </a>
+            </div>
+            <div class="col">
+                <h2 class="page-title">Nouvelle catégorie</h2>
+                <p class="text-secondary mt-1">Créez une catégorie pour organiser vos garanties.</p>
+            </div>
+        </div>
+    </div>
 
-    <a href="{{ path('app_category_index') }}">back to list</a>
+    <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon text-primary me-2">
+                            <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+                            <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+                        </svg>
+                        Informations de la catégorie
+                    </h3>
+                </div>
+                <div class="card-body">
+                    {{ include('category/_form.html.twig', {
+                        'button_label': 'Créer la catégorie'
+                    }) }}
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
 {% endblock %}

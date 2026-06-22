@@ -1,13 +1,64 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Edit Category{% endblock %}
+{% block title %}Modifier {{ category.name }} | GarantiZen{% endblock %}
 
 {% block body %}
-    <h1>Edit Category</h1>
+<div class="container-xl py-4">
 
-    {{ include('category/_form.html.twig', {'button_label': 'Update'}) }}
+    {# EN-TÊTE #}
+    <div class="page-header mb-4">
+        <div class="row align-items-center">
+            <div class="col-auto">
+                <a href="{{ path('app_category_index') }}" class="btn btn-outline-secondary btn-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon me-1">
+                        <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+                    </svg>
+                    Retour
+                </a>
+            </div>
+            <div class="col">
+                <h2 class="page-title">Modifier {{ category.name }}</h2>
+                <p class="text-secondary mt-1">Modifiez le nom ou la couleur de votre catégorie.</p>
+            </div>
+        </div>
+    </div>
 
-    <a href="{{ path('app_category_index') }}">back to list</a>
+    <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-8">
 
-    {{ include('category/_delete_form.html.twig') }}
+            {# FORMULAIRE #}
+            <div class="card mb-3">
+                <div class="card-header">
+                    <h3 class="card-title">
+                        <span class="avatar avatar-sm me-2" style="background-color: {{ category.color|default('#6c757d') }}20; color: {{ category.color|default('#6c757d') }};">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon">
+                                <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+                                <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+                            </svg>
+                        </span>
+                        {{ category.name }}
+                    </h3>
+                </div>
+                <div class="card-body">
+                    {{ include('category/_form.html.twig', {
+                        'button_label': 'Enregistrer les modifications'
+                    }) }}
+                </div>
+            </div>
+
+            {# ZONE DANGER #}
+            <div class="card border-danger">
+                <div class="card-body">
+                    <h4 class="card-title text-danger mb-1">Zone de danger</h4>
+                    <p class="text-secondary small mb-3">
+                        Supprimer cette catégorie ne supprimera pas les garanties associées.
+                    </p>
+                    {{ include('category/_delete_form.html.twig') }}
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
 {% endblock %}
