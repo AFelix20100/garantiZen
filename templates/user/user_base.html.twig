@@ -1,18 +1,50 @@
 {% extends 'base.html.twig' %}
 
+{% set currentRoute = app.request.attributes.get('_route') %}
+
 {% block body %}
-    <div class="container">
-        <div class="row">
-            <div class="col-3">
-                <div class="list-group">
-                    <a href="{{ path('app_user_profile') }}" class="list-group-item {{ app.current_route == 'app_user_profile' ? 'active' : '' }}">Mon Profil</a>
-                    <a href="{{ path('app_user_notifications') }}" class="list-group-item {{ app.current_route == 'app_user_notifications' ? 'active' : '' }}">Mes Notifications</a>
-                    <a href="{{ path('app_document_index') }}" class="list-group-item {{ app.request.attributes.get('_route') == '' ? 'active' : '' }}">Mes Documents</a>
+<div class="container py-4">
+    <div class="row g-4">
+
+        <div class="col-lg-3">
+            <div class="card shadow-sm">
+                <div class="card-body">
+
+                    <h5 class="card-title mb-3">
+                        Mon compte
+                    </h5>
+
+                    <div class="list-group list-group-flush">
+
+                        <a href="{{ path('app_user_profile') }}"
+                           class="list-group-item list-group-item-action {{ currentRoute == 'app_user_profile' ? 'active' : '' }}">
+                            Mon profil
+                        </a>
+
+                        <a href="{{ path('app_user_notifications') }}"
+                           class="list-group-item list-group-item-action {{ currentRoute == 'app_user_notifications' ? 'active' : '' }}">
+                            Notifications
+                        </a>
+
+                        <a href="{{ path('app_document_index') }}"
+                           class="list-group-item list-group-item-action {{ currentRoute starts with 'app_document_' ? 'active' : '' }}">
+                            Mes documents
+                        </a>
+
+                    </div>
+
                 </div>
             </div>
-            <div class="col-9">
-                {% block user_content %}{% endblock %}
+        </div>
+
+        <div class="col-lg-9">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    {% block user_content %}{% endblock %}
+                </div>
             </div>
         </div>
+
     </div>
+</div>
 {% endblock %}
